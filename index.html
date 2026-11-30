@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-i18n="docTitle">Londinium — la ciudad que está seis metros bajo Londres</title>
+  <meta name="description" data-i18n-attr="content:docDesc" content="Una historia del Londres romano en doce capítulos: dónde estaba, cómo nació, ardió, creció, se amuralló y desapareció, y qué queda hoy." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b4532a'/><text x='16' y='23' font-family='Georgia' font-size='20' text-anchor='middle' fill='%23efe7d8'>L</text></svg>" />
+</head>
+<body data-theme="night">
+
+<!-- ======= HUD: año y progreso ======= -->
+<div class="hud" aria-hidden="true">
+  <div class="hud-year"><span class="hud-label" data-i18n="hudYear">Año</span><span class="hud-num" id="hudYear">150</span><span class="hud-era" id="hudEra">d.C.</span></div>
+  <div class="hud-rail"><div class="hud-rail-fill" id="hudFill"></div>
+    <span style="--p:0">43</span><span style="--p:.4">200</span><span style="--p:1">450</span></div>
+</div>
+<nav class="chapters-nav" id="chapNav" data-i18n-attr="aria-label:navLabel" aria-label="Capítulos"></nav>
+
+<main>
+
+<!-- ======= PRÓLOGO: Londinium vivo ======= -->
+<section id="hero" class="hero" data-year="150" data-theme="night">
+  <div class="hero-pin">
+  <div class="hero-sky"></div>
+  <div class="hero-sun"></div>
+  <svg class="hero-layer hero-far" id="heroFar" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <svg class="hero-layer hero-mid" id="heroMid" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <svg class="hero-layer hero-near" id="heroNear" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="hero-strata" id="heroStrata"></div>
+  <div class="hero-copy">
+    <p class="kicker" data-i18n="heroKicker">Una historia en doce capítulos · 43 – 450 d.C.</p>
+    <h1>Londinium</h1>
+    <p class="hero-sub" data-i18n="heroSub">Así se veía desde la otra orilla del Támesis hacia el año 150. Hoy está enterrada a unos seis metros bajo la City de Londres. Nació como un puerto, ardió, fue capital de una provincia, se encerró tras un muro y desapareció. Esta es su historia.</p>
+  </div>
+  <p class="hero-buried" id="heroBuried" data-i18n="heroBuried">Diecinueve siglos de tierra después…</p>
+  <div class="scroll-cue"><span data-i18n="scrollCue">Baja. Literalmente.</span><i></i></div>
+  </div>
+</section>
+
+<!-- ======= DESCENSO: estratigrafía ======= -->
+<section id="descent" class="descent" data-year="2026" data-theme="earth" data-chapter="Descenso" data-chapter-en="Descent">
+  <div class="descent-sticky">
+    <div class="strata-col" id="strata"></div>
+    <div class="depth-gauge"><span class="depth-num" id="depthNum">0,0</span><span class="depth-unit" data-i18n="depthUnit">m bajo la calle</span></div>
+    <div class="strata-notes" id="strataNotes"></div>
+    <p class="strata-caveat" data-i18n="strataCaveat">Profundidades orientativas: según el punto de la City, el nivel romano aparece entre 3 y 8 m bajo la calle.</p>
+  </div>
+</section>
+
+<!-- ======= I. GEOGRAFÍA ======= -->
+<section class="chapter-head" data-year="43" data-theme="parch" data-chapter="I · El lugar" data-chapter-en="I · The place">
+  <div class="ch-num" data-speed="-0.35">I</div>
+  <div class="ch-body">
+    <p class="ch-meta" data-i18n="ch1meta">Capítulo I · 43 d.C.</p>
+    <h2 data-i18n="ch1title">Un lugar sin ciudad</h2>
+    <p class="ch-lede" data-i18n="ch1lede">Antes de Roma no había Londres. Había un río, dos colinas de grava y una marea.</p>
+  </div>
+</section>
+
+<section id="geo" class="scrolly" data-year="43" data-theme="parch">
+  <div class="scrolly-sticky">
+    <div class="geo-stage">
+      <svg id="geoMap" class="geo-map" data-i18n-attr="aria-label:geoAria" aria-label="Mapa que se acerca desde el Imperio romano hasta el lugar de Londinium"></svg>
+      <svg id="siteMap" class="site-map" data-i18n-attr="aria-label:siteAria" aria-label="Mapa del lugar de Londinium antes de la ciudad"></svg>
+      <div class="geo-scale" id="geoScale"><span id="geoScaleLabel"></span><i id="geoScaleBar"></i></div>
+    </div>
+  </div>
+  <div class="scrolly-steps">
+    <article class="step" data-geo="0" data-i18n="geo0">
+      <p class="step-k">El Imperio · 43 d.C.</p>
+      <p>El emperador Claudio necesita una victoria. Envía cuatro legiones y tropas auxiliares —unos <strong>40.000 hombres</strong>— a una isla en el borde del mundo conocido.</p>
+      <div class="stat-row"><div class="stat"><b>≈ 40.000</b><span>soldados en la invasión</span></div><div class="stat"><b>1.400 km</b><span>de Roma al canal, en línea recta</span></div></div>
+    </article>
+    <article class="step" data-geo="1" data-i18n="geo1">
+      <p class="step-k">Britannia</p>
+      <p>La isla no está vacía: hay reinos con capitales propias. La más rica, <strong>Camulodunum</strong> (Colchester), se convierte en la primera capital romana. Donde hoy está Londres no hay ninguna ciudad.</p>
+    </article>
+    <article class="step" data-geo="2" data-i18n="geo2">
+      <p class="step-k">El Támesis</p>
+      <p>El río es una autopista hacia el interior. Al fundarse la ciudad, la marea llegaba hasta Westminster: los barcos de mar podían remontarlo con ella. Y este es el punto más al este donde el valle se estrecha lo suficiente para tender un puente.</p>
+      <p class="aside">Siglos después el nivel del río bajó y la marea retrocedió hacia el este: los muelles de Londinium dejaron de servir a los grandes barcos. Otro motivo del declive.</p>
+    </article>
+    <article class="step" data-geo="3" data-i18n="geo3">
+      <p class="step-k">El sitio exacto</p>
+      <p>Dos colinas de grava seca —<strong>Cornhill</strong> y <strong>Ludgate Hill</strong>—, un arroyo entre ellas, el <strong>Walbrook</strong>, y enfrente islas de arena entre marismas. Suelo firme a ambos lados: el sitio perfecto para un puente y un puerto.</p>
+      <p class="aside">El Támesis romano era unos 100 m más ancho y menos profundo que hoy; la orilla norte estaba tierra adentro respecto al muelle actual. En la orilla sur, dos islas de grava sumaban <strong>32 ha</strong>: casi tanto como una ciudad romana pequeña.</p>
+    </article>
+    <article class="step step-verdict" data-geo="3" data-i18n="geo4">
+      <p class="step-k">Lo que no fue</p>
+      <ul class="nots">
+        <li><s>Un poblado celta previo</s> — no hay rastro de una población importante bajo la City antes de Roma.</li>
+        <li><s>Una fortaleza legionaria</s> — hay zanjas de un campamento de época de Claudio y el debate sigue abierto, pero la mayoría de historiadores ve una fundación civil y comercial.</li>
+        <li><b>Fue un cruce:</b> de río y caminos, nacido para el comercio.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ======= II–IV. LA CIUDAD EN 3D ======= -->
+<section class="chapter-head" data-year="47" data-theme="dusk" data-chapter="II · Fundación" data-chapter-en="II · Foundation">
+  <div class="ch-num" data-speed="-0.35">II</div>
+  <div class="ch-body">
+    <p class="ch-meta" data-i18n="ch2meta">Capítulo II · c. 47 – 60 d.C.</p>
+    <h2 data-i18n="ch2title">Un puente, un puerto, una calle</h2>
+    <p class="ch-lede" data-i18n="ch2lede">Londinium no nace por decreto. Nace porque es buen sitio para hacer negocios.</p>
+  </div>
+</section>
+
+<section id="city" class="city3d-section" data-theme="dusk">
+  <div class="city3d-sticky">
+    <canvas id="cityCanvas" class="gl"></canvas>
+    <div class="labels" id="cityLabels"></div>
+    <div class="gl-hint" data-i18n="dragHint">Arrastra para girar</div>
+  </div>
+  <div class="city-cards">
+    <article class="card" data-phase="0" data-year="43" data-i18n="city0">
+      <p class="step-k">43 d.C. · El paisaje</p>
+      <p>Así era el lugar: el Támesis ancho y lento, marismas al sur, dos colinas al norte separadas por el arroyo Walbrook. Ni casas ni caminos.</p>
+    </article>
+    <article class="card" data-phase="1" data-year="50" data-i18n="city1">
+      <p class="step-k">c. 47 – 50 d.C. · Fundación</p>
+      <p>Los primeros desagües de madera de la calle principal se cortaron en el invierno del <strong>47–48 d.C.</strong>: lo sabemos por los anillos de los árboles. El río se cruza en <strong>barca</strong>: el primer puente permanente no llegará hasta el 85–90. En lo alto de Cornhill se abre un gran <strong>mercado de grava</strong>, y a lo largo de las calles se alinean casas alargadas de madera y barro con la tienda delante. Al oeste del Walbrook aún hay <strong>cabañas redondas</strong> de estilo britano.</p>
+      <div class="stat-row"><div class="stat"><b>47 d.C.</b><span>madera más antigua fechada (dendrocronología)</span></div></div>
+      <p class="aside">El primer cruce romano estuvo quizá una milla al oeste, hacia Westminster; en pocos años las calzadas se desvían al nuevo puente. En el lecho junto a él han aparecido muchísimas monedas: quizá ofrendas al río, una costumbre anterior a Roma.</p>
+    </article>
+    <article class="card" data-phase="1.35" data-year="57" data-i18n="city2">
+      <p class="step-k">57 d.C. · La primera palabra</p>
+      <p>Entre 2010 y 2014, bajo la sede de Bloomberg, aparecieron más de <strong>400 tablillas de escribir</strong> conservadas en el barro húmedo del Walbrook. Una de ellas está fechada el <strong>8 de enero del 57</strong>. Otra lleva la dirección <em>«Londinio»</em>: la mención escrita más antigua de Londres.</p>
+      <blockquote>«No era una colonia de rango, pero sí un lugar muy concurrido por la multitud de comerciantes y de mercancías.»<cite>Tácito, Anales XIV, 33</cite></blockquote>
+    </article>
+    <article class="card card-fire" data-phase="2" data-year="60" data-theme="fire" data-i18n="city3">
+      <p class="step-k">60 / 61 d.C. · Fuego</p>
+      <h3>Boudica</h3>
+      <p>La reina de los icenos se rebela tras ser humillada por funcionarios romanos. Arrasa Camulodunum, después Londinium, después Verulamium. El gobernador decide no defender la ciudad: la abandona a su suerte.</p>
+      <div class="stat-row"><div class="stat"><b>3</b><span>ciudades arrasadas</span></div><div class="stat"><b>70.000</b><span>muertos según Tácito<br>(cifra probablemente exagerada)</span></div></div>
+    </article>
+    <article class="card card-fire" data-phase="2.5" data-year="61" data-theme="fire" data-i18n="city4">
+      <p class="step-k">La capa roja</p>
+      <p>El incendio coció el barro de las paredes y lo volvió rojo. Esa franja de tierra quemada —el <strong>horizonte de destrucción de Boudica</strong>— aparece en excavaciones de toda la City, con escombros de hasta <strong>1 m de espesor</strong>, y sirve a los arqueólogos de fecha fija. Solo se salvaron unas cabañas redondas de estilo britano en el arrabal oeste.</p>
+      <div class="myth-inline"><span class="tag">Mito</span> «La batalla final fue en King’s Cross, y Boudica está enterrada bajo el andén 9 (o 10).» <b>Falso:</b> la leyenda nace de que el pueblo medieval se llamaba Battle Bridge. Tácito sitúa la batalla en un desfiladero junto a un bosque, y no sabemos dónde murió ni dónde está enterrada.</div>
+    </article>
+    <article class="card" data-phase="2.8" data-year="62" data-theme="dusk" data-i18n="cityFort">
+      <p class="step-k">61 – c. 70 d.C. · El ejército toma el control</p>
+      <p>Sobre las cenizas, en lo alto de Cornhill, se levanta un <strong>fuerte de emergencia</strong> de unos 15.000 m², con terraplenes y doble foso de 3 m. Controla el puente y el río mientras los soldados reconstruyen calles, un muelle nuevo e incluso una máquina para elevar agua. En menos de diez años deja de hacer falta.</p>
+      <p class="aside">Excavado en Plantation Place.</p>
+    </article>
+    <article class="card" data-phase="3" data-year="80" data-i18n="city5">
+      <p class="step-k">c. 70 – 125 d.C. · Capital</p>
+      <h3>La ciudad se reconstruye en grande</h3>
+      <p>Tras la revuelta, Londinium se reconstruye con calles en cuadrícula y se convierte en centro de gobierno: palacio, termas, puerto y, hacia el 85–90, el primer <strong>puente</strong> de madera estable. Las tiendas se concentran en las calles principales y junto al foro; las casas, en barrios residenciales. Un <strong>primer foro</strong> modesto (años 70–80, unos 100 × 50 m) se amplía entre el 90 y el 120 hasta un cuadrado de <strong>168 × 167 m</strong>, con una basílica de tres plantas.</p>
+      <div class="compare" data-compare="length">
+        <p class="compare-t">Longitud, en metros</p>
+        <div class="bar" style="--v:167"><span>Basílica de Londinium</span><b>≈ 167</b></div>
+        <div class="bar alt" style="--v:158"><span>Catedral de San Pablo (hoy)</span><b>158</b></div>
+        <div class="bar alt" style="--v:105"><span>Campo de fútbol</span><b>105</b></div>
+      </div>
+      <p class="aside">El mayor edificio romano al norte de los Alpes.</p>
+    </article>
+    <article class="card" data-phase="3.4" data-year="120" data-i18n="city6">
+      <p class="step-k">c. 100 – 120 d.C. · Espectáculo y ejército</p>
+      <p>Un <strong>anfiteatro</strong> de madera (c. 70), rehecho en piedra unos 30 años después, con estuco de colores y mármol egipcio, para hasta <strong>7.000 espectadores</strong>. Una trampilla soltaba a la arena toros, osos y lobos; los gladiadores eran raros. Al noroeste, un <strong>fuerte</strong> de 5 ha para unos 1.000 soldados de la guardia del gobernador. El anfiteatro se olvidó durante 1.600 años: apareció en 1988, al construir la Guildhall Art Gallery.</p>
+      <div class="compare" data-compare="pop">
+        <p class="compare-t">Personas viviendo en la City</p>
+        <div class="bar" style="--v:60000;--max:60000"><span>Londinium, c. 100–140 d.C. (estimación alta)</span><b>≈ 60.000</b></div>
+        <div class="bar" style="--v:25000;--max:60000"><span>Londinium (estimación baja, Museum of London)</span><b>&gt; 25.000</b></div>
+        <div class="bar alt" style="--v:8583;--max:60000"><span>City of London, censo de 2021</span><b>8.583</b></div>
+      </div>
+      <div class="compare">
+        <p class="compare-t">Superficie, en km²</p>
+        <div class="bar" style="--v:2.9;--max:2.9"><span>City of London hoy</span><b>2,9</b></div>
+        <div class="bar" style="--v:1.42;--max:2.9"><span>Hyde Park</span><b>1,42</b></div>
+        <div class="bar" style="--v:1.4;--max:2.9"><span>Londinium</span><b>≈ 1,4</b></div>
+      </div>
+    </article>
+    <article class="card" data-phase="3.75" data-year="122" data-i18n="cityHadrian">
+      <p class="step-k">122 d.C. · Visita imperial… y otro incendio</p>
+      <h3>Adriano en Londinium</h3>
+      <p>El emperador Adriano visita la ciudad en el 122, camino de su muro en el norte. Poco después, un gran incendio —o varios— arrasa barrios enteros al norte del río. Ninguna fuente escrita lo menciona: lo delatan los <strong>lotes de cerámica sin vender, quemados</strong> en tiendas y almacenes de Regis House y Bucklersbury, fechados hacia el 120–125. La ciudad vuelve a levantarse.</p>
+      <div class="stat-row"><div class="stat"><b>Cabeza de bronce</b><span>Un retrato de Adriano apareció en el Támesis. Hoy está en el British Museum.</span></div></div>
+    </article>
+  </div>
+</section>
+
+<!-- ======= V. CALZADAS ======= -->
+<section class="chapter-head" data-year="100" data-theme="parch" data-chapter="V · Calzadas" data-chapter-en="V · Roads">
+  <div class="ch-num" data-speed="-0.35">V</div>
+  <div class="ch-body">
+    <p class="ch-meta" data-i18n="ch5meta">Capítulo V · s. I – II d.C.</p>
+    <h2 data-i18n="ch5title">Todos los caminos salen de aquí</h2>
+    <p class="ch-lede" data-i18n="ch5lede">Alejamos la cámara: el puente convierte a Londinium en el nudo de Britannia.</p>
+  </div>
+</section>
+
+<section id="roads" class="scrolly roads" data-year="100" data-theme="parch">
+  <div class="scrolly-sticky">
+    <svg id="roadsMap" class="roads-map" data-i18n-attr="aria-label:roadsAria" aria-label="Mapa de las calzadas romanas de Britannia que parten de Londinium"></svg>
+  </div>
+  <div class="scrolly-steps">
+    <article class="step" data-roads="0.2" data-i18n="roads0">
+      <p class="step-k">Una red en estrella</p>
+      <p>Desde el puente, las calzadas se abren en abanico hacia los puertos del canal, las legiones del norte y las ciudades del oeste. En Britannia se construyeron unos <strong>3.200 km</strong> de vías principales.</p>
+      <div class="stat-row"><div class="stat"><b>7 de 15</b><span>rutas del Itinerario de Antonino (s. II–III) empiezan o terminan en Londinium</span></div></div>
+    </article>
+    <article class="step" data-roads="0.6" data-i18n="roads1">
+      <p class="step-k">Rectas y duraderas</p>
+      <p>Muchas siguen bajo el asfalto: la A2, la A5 o la A10 recorren todavía el trazado romano. Pasa el ratón por una calzada o por la tabla.</p>
+      <div class="compare">
+        <p class="compare-t">Anchura, en metros</p>
+        <div class="bar" style="--v:20;--max:20"><span>Calzada principal (máx.)</span><b>12–20</b></div>
+        <div class="bar" style="--v:10;--max:20"><span>Calle mayor de Londinium</span><b>9–10</b></div>
+        <div class="bar" style="--v:5;--max:20"><span>Calle secundaria</span><b>≈ 5</b></div>
+        <div class="bar alt" style="--v:3.65;--max:20"><span>Carril de autopista actual</span><b>3,65</b></div>
+      </div>
+      <p class="aside">Para cruzar las marismas, la calzada se asentaba sobre una a tres capas de troncos de roble.</p>
+    </article>
+    <article class="step step-wide" data-roads="1">
+      <p class="step-k" data-i18n="roads2k">¿Cuánto se tardaba?</p>
+      <table class="roads-table" id="roadsTable">
+        <thead><tr data-i18n="roadsHead"><th>Calzada</th><th>Destino</th><th>Hoy</th><th class="num">km</th><th class="num">A pie<br><small>30 km/día</small></th><th class="num">Correo<br><small>≈ 75 km/día</small></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="aside" data-i18n="roads2aside">Distancias medidas en código sobre el trazado aproximado; velocidades orientativas.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ======= VI. PUERTO ======= -->
+<section class="chapter-head" data-year="120" data-theme="river" data-chapter="VI · Puerto" data-chapter-en="VI · Port">
+  <div class="ch-num" data-speed="-0.35">VI</div>
+  <div class="ch-body">
+    <p class="ch-meta" data-i18n="ch6meta">Capítulo VI · s. I – III d.C.</p>
+    <h2 data-i18n="ch6title">El puerto del fin del mundo</h2>
+    <p class="ch-lede" data-i18n="ch6lede">Del Mediterráneo al Támesis: lo que llegaba a los muelles de madera de Londinium cuenta quién vivía allí.</p>
+  </div>
+</section>
+
+<section id="port" class="port" data-year="120" data-theme="river">
+  <div class="port-grid">
+    <div class="port-3d">
+      <canvas id="amphoraCanvas" class="gl"></canvas>
+      <div class="gl-hint" data-i18n="dragHint">Arrastra para girar</div>
+      <div class="amph-tabs" id="amphTabs" role="tablist"></div>
+    </div>
+    <div class="port-info">
+      <div class="amph-card" id="amphCard"></div>
+      <svg id="tradeMap" class="trade-map" data-i18n-attr="aria-label:tradeAria" aria-label="Mapa de la ruta comercial del producto seleccionado"></svg>
+    </div>
+  </div>
+  <div class="waterfront" id="waterfront">
+    <div class="waterfront-head">
+      <p class="step-k" data-i18n="wfK">Una ciudad que avanza sobre el río</p>
+      <h3 data-i18n="wfTitle">Corte de la orilla norte, de norte a sur</h3>
+      <p class="aside" data-i18n="wfLede">El puerto empezó hacia el 52 en la desembocadura del Walbrook y se extendió más de 650 m hacia el este. Cada nuevo muelle de roble —con troncos de árboles de casi 200 años— se construía por delante del anterior, y el espacio de detrás se rellenaba: la ciudad ganaba terreno al río.</p>
+    </div>
+    <svg id="wfSvg" class="wf-svg" data-i18n-attr="aria-label:wfAria" aria-label="Corte esquemático de los muelles romanos y el muro ribereño"></svg>
+    <p class="aside" data-i18n="wfNote">Esquema basado en el corte publicado por el Museum of London; alturas exageradas.</p>
+  </div>
+  <div class="port-facts" data-i18n="portFacts">
+    <div class="stat"><b>49–52 d.C.</b><span>Se construye el puerto. Tras Boudica se amplía en ambas orillas con muelles de roble que ganan terreno al río. Solo se conocen <strong>dos grandes almacenes</strong>: una ciudad de comercio, no un depósito de abastos.</span></div>
+    <div class="stat"><b>1962</b><span>El 6 de septiembre aparece en el Támesis, en Blackfriars, un barco romano del s. II hundido con su carga: piedra de Kent. Material de construcción por el río (<i>Blackfriars 1</i>).</span></div>
+    <div class="stat"><b>Restos de ostras, ánforas, cerámica</b><span>Las importaciones dicen qué comía y bebía la ciudad: aceite andaluz, vino galo e italiano, salsas de pescado.</span></div>
+    <div class="stat"><b>Y Britannia exportaba…</b><span>Perros de caza, esclavos, ostras y lingotes de metal, sobre todo plomo de las minas imperiales de Mendip.</span></div>
+  </div>
+</section>
+
+<!-- ======= VII. MURO ======= -->
+<section class="chapter-head" data-year="200" data-theme="stone" data-chapter="VII · Muro" data-chapter-en="VII · Wall">
+  <div class="ch-num" data-speed="-0.35">VII</div>
+  <div class="ch-body">
+    <p class="ch-meta" data-i18n="ch7meta">Capítulo VII · c. 190 – 225 d.C.</p>
+    <h2 data-i18n="ch7title">Encerrarse</h2>
+    <p class="ch-lede" data-i18n="ch7lede">Más de un siglo después de Boudica, Londinium se rodea de piedra. Se construye hilada a hilada; baja para verlo.</p>
+  </div>
+</section>
+
+<section id="wall" class="wall" data-year="200" data-theme="stone">
+  <div class="wall-pin">
+  <div class="wall-sticky">
+    <canvas id="wallCanvas" class="gl"></canvas>
+    <div class="labels" id="wallLabels"></div>
+    <div class="wall-side">
+      <div class="wall-steps" id="wallSteps" data-i18n="wallSteps">
+        <p data-w="0"><b>1 · Zanja y foso.</b> Se excava una zanja para los cimientos y, por fuera, un foso en V.</p>
+        <p data-w="1"><b>2 · Cimiento.</b> Arcilla apisonada y sílex: una base de unos 3 m de ancho.</p>
+        <p data-w="2"><b>3 · Muro de piedra de Kent.</b> Caras de sillarejo de <i>ragstone</i> y un núcleo de cascote y mortero.</p>
+        <p data-w="3"><b>4 · Hiladas de ladrillo.</b> Cada pocas hiladas, una franja de ladrillos rojos para nivelar y trabar.</p>
+        <p data-w="4"><b>5 · Coronación.</b> Unos 6 m de altura, con adarve y parapeto. Las figuras miden 1,69 y 1,58 m: la estatura media de un hombre y una mujer de Londinium (hoy en Reino Unido, ≈ 1,75 y 1,62 m).</p>
+      </div>
+      <svg id="wallMap" class="wall-map" data-i18n-attr="aria-label:wallAria" aria-label="Trazado del muro y sus puertas"></svg>
+    </div>
+  </div>
+  <div class="wall-scroll"></div>
+  </div>
+  <div class="wall-stats" data-i18n="wallStats">
+    <div class="stat"><b>≈ 5 km</b><span>en total: 3,2 km por tierra y el muro ribereño (c. 255–300). 2,7 m de grosor en la base y de 20 a 30 años de obra</span></div>
+    <div class="stat"><b>134 ha</b><span>encerradas: casi media City actual</span></div>
+    <div class="stat"><b>≈ 86.000 t</b><span>de piedra de Kent, de las canteras de Maidstone, bajada en barcazas por el Medway</span></div>
+    <div class="stat"><b>4 + 2</b><span>4 puertas principales (Ludgate, Newgate, Bishopsgate, Aldgate) y 2 del antiguo fuerte, como Cripplegate. Aldersgate se abrió después. Todos los nombres son medievales</span></div>
+  </div>
+  <p class="wall-note" data-i18n="wallNote"><span class="tag">Mito</span> «El muro se hizo para frenar a Boudica.» <b>Falso:</b> se levantó entre 130 y 160 años después. ¿Por qué entonces? No se sabe: unos lo relacionan con la invasión picta de los años 180; otros, con Clodio Albino, el gobernador de Britannia que quiso ser emperador en los 190. Sobrevivió 1.600 años y aún marca el perímetro de la City.</p>
+</section>
+
+<!-- ======= VIII. MITRAS ======= -->
+<section class="chapter-head" data-year="240" data-theme="night" data-chapter="VIII · Dioses" data-chapter-en="VIII · Gods">
+  <div class="ch-num" data-speed="-0.35">VIII</div>
+  <div class="ch-body">
+    <p class="ch-meta" data-i18n="ch8meta">Capítulo VIII · c. 240 d.C.</p>
+    <h2 data-i18n="ch8title">Un dios en la oscuridad</h2>
+    <p class="ch-lede" data-i18n="ch8lede">A orillas del Walbrook, un pequeño templo semienterrado para un culto secreto llegado de Oriente.</p>
+  </div>
+</section>
+
+<section id="mithras" class="mithras" data-year="240" data-theme="night">
+  <div class="mithras-sticky">
+    <canvas id="mithrasCanvas" class="gl"></canvas>
+    <div class="labels" id="mithrasLabels"></div>
+    <div class="mithras-toggle" role="group" data-i18n-attr="aria-label:mithrasView" aria-label="Vista del templo">
+      <button class="on" data-mode="ruin" data-i18n="mithrasRuin">Lo hallado</button><button data-mode="recon" data-i18n="mithrasRecon">Reconstrucción</button>
+    </div>
+    <div class="gl-hint" data-i18n="dragHint">Arrastra para girar</div>
+  </div>
+  <div class="mithras-cards">
+    <article class="card dark" data-m="0" data-i18n="mith0">
+      <p class="step-k">El edificio</p>
+      <p>Una sala alargada de unos <strong>18 × 8 m</strong>, con dos filas de siete columnas y un ábside al fondo. Se entraba bajando escalones: el culto a Mitra imitaba una cueva.</p>
+    </article>
+    <article class="card dark" data-m="1" data-i18n="mith1">
+      <p class="step-k">El culto</p>
+      <p>Solo para hombres, con siete grados de iniciación. Atraía a soldados, funcionarios y comerciantes. En el templo apareció la cabeza de mármol de Mitra con su gorro frigio, hoy en el London Museum. En el s. IV el templo se reconsagró, probablemente a Baco.</p>
+    </article>
+    <article class="card dark" data-m="2" data-i18n="mith2">
+      <p class="step-k">Septiembre de 1954</p>
+      <p>W. F. Grimes lo descubre en los últimos días de la excavación. La noticia provoca colas de decenas de miles de personas en pocos días. El templo se desmonta y se reconstruye, mal, en otro lugar.</p>
+    </article>
+    <article class="card dark" data-m="3" data-i18n="mith3">
+      <p class="step-k">2017 · De vuelta a casa</p>
+      <p>Se devuelve a su emplazamiento original, <strong>7 m bajo la calle</strong>, en el sótano de la sede de Bloomberg. Para entrar hoy en el London Mithraeum hay que bajar, como hace 1.800 años.</p>
+    </article>
+    <article class="card dark" data-m="4" data-i18n="mith4">
+      <p class="step-k">Dioses de todo el Imperio</p>
+      <h3>Una ciudad de muchos dioses</h3>
+      <ul class="gods">
+        <li><b>Mitra</b><span>Persia, vía el ejército. Templo en el Walbrook, c. 240.</span></li>
+        <li><b>Isis</b><span>Egipto, protectora de marinos. Un altar del s. III registra que el gobernador Marco Martianio Pulcher reconstruyó su templo, viejo y en ruinas; un grafito en una jarra del s. I indica que ya existía antes.</span></li>
+        <li><b>Marte</b><span>En Tabard Square (Southwark), dos templos romano-célticos; uno quizá a Marte Camulo, fusión con un dios de la Galia. Una lápida a Marte nombra a los <em>Londiniensi</em>: la primera mención conocida de «los londinenses».</span></li>
+        <li><b>Júpiter</b><span>Su templo se renovó en el s. II.</span></li>
+        <li><b>Cristo</b><span>En el 314, un obispo de Londres (Restitutus o Adelphius: el texto está dañado) asiste al Concilio de Arlés.</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ======= IX. MOSAICOS ======= -->
+<section class="chapter-head" data-year="250" data-theme="parch" data-chapter="IX · Casas" data-chapter-en="IX · Homes">
+  <div class="ch-num" data-speed="-0.35">IX</div>
+  <div class="ch-body">
+    <p class="ch-meta" data-i18n="ch9meta">Capítulo IX · s. II – IV d.C.</p>
+    <h2 data-i18n="ch9title">Teselas</h2>
+    <p class="ch-lede" data-i18n="ch9lede">Las casas ricas se pavimentaban con miles de piedrecitas. Mira cómo se monta un suelo romano, pieza a pieza.</p>
+  </div>
+</section>
+
+<section id="mosaic" class="mosaic" data-year="250" data-theme="parch">
+  <div class="mosaic-sticky">
+    <div class="mosaic-frame"><canvas id="mosaicCanvas"></canvas><div class="mosaic-count"><b id="tessCount">0</b> <span data-i18n="tesserae">teselas</span></div></div>
+    <div class="mosaic-side" data-i18n="mosaicSide">
+      <p class="mosaic-cap">Diseño generado en código, inspirado en los pavimentos geométricos de Londinium (trenza o <i>guilloche</i>, roseta central). No reproduce un mosaico concreto.</p>
+      <ul class="finds">
+        <li><b>1869 · Bucklersbury</b><span>Al abrir Queen Victoria Street sale a la luz un mosaico; miles de londinenses hacen cola para verlo. Hoy: London Museum.</span></li>
+        <li><b>1848 · Billingsgate</b><span>Una casa junto al río con baños privados que se usaron hasta mediados del s. V. Sigue in situ en Lower Thames Street.</span></li>
+        <li><b>2022 · Liberty of Southwark</b><span>Los mosaicos más grandes hallados en Londres en 50 años, del comedor de una gran casa.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mosaic-scroll"></div>
+</section>
+
+<section id="poultry" class="poultry" data-year="250" data-theme="parch">
+  <div class="poultry-head">
+    <p class="step-k" data-i18n="poK">No. 1 Poultry · una manzana en 350 años</p>
+    <h3 data-i18n="poTitle">Una calle a través del tiempo</h3>
+    <p data-i18n="poLede">Bajo el cruce de Poultry y Queen Victoria Street se han excavado más de <strong>70 edificios</strong>. Las primeras casas, de madera, se alineaban en la calle principal, la <em>Via Decumana</em>. Tras el incendio de Boudica se reconstruyeron sobre las mismas líneas. En el s. III se derribó buena parte y la zona cambió de carácter: casas más grandes, de piedra, y quizá un templo.</p>
+  </div>
+  <div class="poultry-panels" id="poultryPanels"></div>
+  <div class="poultry-stats" data-i18n="poStats">
+    <div class="stat"><b>10–15 años</b><span>duraba una casa de madera y barro: se prefabricaban fuera, sin cimientos, y la humedad las pudría.</span></div>
+    <div class="stat"><b>7.000 l/hora</b><span>sacaba la mayor noria de cangilones. Londinium no tuvo acueducto: el agua salía de pozos.</span></div>
+    <div class="stat"><b>s. II–III</b><span>llegan las casas de piedra con tejas, suelos radiantes, mosaicos y baños privados.</span></div>
+  </div>
+</section>
+
+<section id="people" class="people" data-year="250" data-theme="parch">
+  <div class="people-head">
+    <p class="step-k" data-i18n="peK">Caras de Londinium</p>
+    <h3 data-i18n="peTitle">Quién vivía aquí</h3>
+    <p data-i18n="peLede">La mayoría eran britanos: tenderos, artesanos y trabajadores. Pero la capital atraía a gente de todo el Imperio, sobre todo de la Galia y Renania. Lápidas, tablillas y huesos nos dejan conocer a algunos por su nombre.</p>
+  </div>
+  <div class="people-grid" data-i18n="peGrid">
+    <article class="person"><p class="p-orig">Italia, Hispania o sur de la Galia</p><h4>La mujer de Spitalfields</h4><p>Murió con poco más de veinte años en el Londres tardío; el ADN y los isótopos dicen que llegó de niña. En su ataúd había <strong>seda de China</strong> tejida en Siria con hilo de oro.</p><p class="p-src">Sarcófago hallado en Spitalfields</p></article>
+    <article class="person"><p class="p-orig">Norte de la Galia</p><h4>Fortunata</h4><p>Una esclava comprada a buen precio por Vegeto —él mismo esclavo imperial, ayudante del tesorero— con la garantía de estar <strong>«sana y no propensa a escaparse»</strong>.</p><p class="p-src">Tablilla de venta, excavación de Poultry</p></article>
+    <article class="person"><p class="p-orig">Londinium</p><h4>Claudia Martina</h4><p>La joven esposa de Anencleto, un esclavo de la provincia. Que él pudiera pagarle un monumento funerario dice mucho de la posición de algunos esclavos públicos.</p><p class="p-src">Monumento funerario</p></article>
+    <article class="person"><p class="p-orig">Atenas</p><h4>Aulo Alfidio Olusa</h4><p>Nacido en Atenas, posiblemente comerciante. Su lápida apareció en Londres, a miles de kilómetros de su ciudad.</p><p class="p-src">Lápida</p></article>
+    <article class="person"><p class="p-orig">Galia</p><h4>Gayo Silvio Tétrico</h4><p>Vendedor ambulante de <strong>colirios</strong>. Como Tiberinio Celeriano, un importante comerciante también galo, muestra cuánta gente del continente vivía del comercio.</p><p class="p-src">Inscripciones</p></article>
+    <article class="person"><p class="p-orig">Legión II Augusta</p><h4>Vivio Marciano y Januaria Martina</h4><p>Un centurión destinado a la administración del gobernador. Que su mujer figure en la lápida importa: hasta el 197, cuando Septimio Severo lo permitió, los soldados no podían casarse legalmente.</p><p class="p-src">Lápida funeraria</p></article>
+  </div>
+  <div class="people-stats" data-i18n="peStats">
+    <div class="stat"><b>1,69 m · 1,58 m</b><span>estatura media de hombres y mujeres. Huesos robustos y dieta equilibrada, con fruta, verdura y miel.</span></div>
+    <div class="stat"><b>212 d.C.</b><span>todos los hombres libres del Imperio pasan a ser ciudadanos romanos.</span></div>
+  </div>
+</section>
+
+<!-- ======= X. OCASO ======= -->
+<section class="chapter-head" data-year="300" data-theme="ash" data-chapter="X · Ocaso" data-chapter-en="X · Decline">
+  <div class="ch-num" data-speed="-0.35">X</div>
+  <div class="ch-body">
+    <p class="ch-meta" data-i18n="ch10meta">Capítulo X · c. 250 – 450 d.C.</p>
+    <h2 data-i18n="ch10title">Cómo se apaga una ciudad</h2>
+    <p class="ch-lede" data-i18n="ch10lede">No hubo un último día. Hubo dos siglos de ir haciéndose más pequeña.</p>
+  </div>
+</section>
+
+<section id="decline" class="city3d-section" data-theme="ash">
+  <div class="city3d-sticky">
+    <canvas id="declineCanvas" class="gl"></canvas>
+    <div class="labels" id="declineLabels"></div>
+    <div class="gl-hint" data-i18n="dragHint">Arrastra para girar</div>
+  </div>
+  <div class="city-cards">
+    <article class="card" data-phase="4" data-year="270" data-i18n="dec0">
+      <p class="step-k">c. 255 – 300 d.C. · Muro al río</p>
+      <p>Se cierra también la orilla contra los piratas sajones: un muro ribereño, levantado en parte con prisas en tiempos de Carausio, completa el recinto. La ciudad mira hacia dentro. Hay menos casas, pero algunas son más grandes y lujosas.</p>
+    </article>
+    <article class="card" data-phase="4.4" data-year="296" data-i18n="dec1">
+      <p class="step-k">286 – 296 d.C. · Emperadores propios</p>
+      <p>El almirante Carausio se proclama emperador en Britannia y acuña moneda en Londinium. Su tesorero Alecto lo asesina y lo sustituye. En 296, cuando Constancio Cloro invade, los mercenarios francos de Alecto <strong>saquean la ciudad</strong> hasta que la flota romana los detiene en el Támesis. Un medallón de oro acuñado en Tréveris —la imagen más antigua de Londres— muestra a la ciudad, arrodillada ante sus puertas (<em>LON</em>), recibiendo al libertador. Los anillos de los árboles fechan en 294–295 los cimientos de un gran edificio, quizá el cuartel general de los usurpadores. Para celebrarlo se construyen unas nuevas termas junto al foro.</p>
+    </article>
+    <article class="card" data-phase="5" data-year="350" data-i18n="dec2">
+      <p class="step-k">s. IV · Augusta</p>
+      <p>Hacia el 300 el palacio y el gran foro ya no se usan. La ciudad recibe el título de <strong>Augusta</strong> y es capital de una de las provincias en que se divide Britannia. Hacia el 350 se añaden en el lado este del muro <strong>al menos 20 torres</strong> semicirculares de 8–9 m, plataformas para catapultas, construidas con <strong>lápidas y monumentos funerarios</strong> de los cementerios cercanos. Y entre 350 y 400 se levanta en Tower Hill un edificio enorme, de <strong>100 × 50 m</strong>, con mármol negro reutilizado: quizá una gran iglesia inspirada en la catedral de Milán.</p>
+    </article>
+    <article class="card" data-phase="5.6" data-year="410" data-i18n="dec3">
+      <p class="step-k">410 d.C. · Sin Roma</p>
+      <p>Entre 407 y 409 los bárbaros arrasan la Galia e Hispania y cortan Britannia del resto del Imperio. Constantino III se lleva las tropas al continente y el emperador Honorio deja a los britanos que se defiendan solos. Sin sueldos que pagar ni barcos que lleguen, el puerto se abandona deprisa.</p>
+    </article>
+    <article class="card" data-phase="6" data-year="480" data-i18n="dec4">
+      <p class="step-k">s. V d.C. · Ruina</p>
+      <p>Unas pocas familias ricas mantienen la vida romana en el sureste de la ciudad hasta mediados del s. V. A finales de siglo, Londinium es una <strong>ruina deshabitada</strong> y la gran iglesia de Tower Hill ha ardido. La <strong>«tierra oscura»</strong>, que empezó a formarse ya en época romana en huertos y solares, lo cubre todo. Los sajones fundan <em>Lundenwic</em> un kilómetro al oeste (entre Covent Garden y Aldwych). La ciudad amurallada no se reocupa hasta Alfredo el Grande, en el <strong>886</strong>.</p>
+    </article>
+  </div>
+</section>
+
+<section id="provinces" class="provinces" data-year="300" data-theme="ash">
+  <div class="prov-inner">
+    <p class="step-k" data-i18n="prK">Una provincia que se parte</p>
+    <h3 data-i18n="prTitle">Cada vez más gobernadores, cada vez menos poder para Londres</h3>
+    <div class="prov-maps" id="provMaps"></div>
+    <p class="aside" data-i18n="prNote">Límites aproximados: no se conocen con exactitud. Dividir las provincias reducía el riesgo de que un gobernador se rebelara. Con el nombre de Augusta, Londres fue además sede del vicario de toda la diócesis.</p>
+  </div>
+</section>
+
+<section id="pop" class="pop" data-year="500" data-theme="ash">
+  <div class="pop-inner">
+    <p class="step-k" data-i18n="popK">La curva de una ciudad</p>
+    <h3 data-i18n="popTitle">Población estimada de Londinium, 43 – 500 d.C.</h3>
+    <div class="pop-chart" id="popChart"></div>
+    <p class="aside" data-i18n="popNote">Banda: rango de estimaciones publicadas (de más de 25.000 según el Museum of London a 60.000 según otras estimaciones, en el apogeo hacia el 100–140; antes de Boudica quizá 10.000; tras el 150 pudo perder hasta dos tercios). Línea: valor central orientativo. La forma de la curva es más fiable que sus números. Línea de referencia: residentes de la City en 2021.</p>
+  </div>
+</section>
+
+<!-- ======= XI. MITOS ======= -->
+<section class="chapter-head" data-year="2026" data-theme="parch" data-chapter="XI · Mitos" data-chapter-en="XI · Myths">
+  <div class="ch-num" data-speed="-0.35">XI</div>
+  <div class="ch-body">
+    <p class="ch-meta" data-i18n="ch11meta">Capítulo XI</p>
+    <h2 data-i18n="ch11title">Lo que se cuenta y lo que se sabe</h2>
+    <p class="ch-lede" data-i18n="ch11lede">Pulsa cada tarjeta para darle la vuelta.</p>
+  </div>
+</section>
+
+<section id="myths" class="myths" data-year="2026" data-theme="parch">
+  <div class="myth-grid" id="mythGrid"></div>
+</section>
+
+<!-- ======= XII. HOY ======= -->
+<section class="chapter-head ascend" data-year="2026" data-theme="earth" data-chapter="XII · Hoy" data-chapter-en="XII · Today">
+  <div class="ascend-strata" data-speed="0.6"></div>
+  <div class="ch-num" data-speed="-0.35">XII</div>
+  <div class="ch-body">
+    <p class="ch-meta" data-i18n="ch12meta">Capítulo XII · 2026</p>
+    <h2 data-i18n="ch12title">Volver a la superficie</h2>
+    <p class="ch-lede" data-i18n="ch12lede">Subimos seis metros. Londinium sigue ahí, en sótanos, patios y estaciones de metro. Esto es lo que puedes ver.</p>
+  </div>
+</section>
+
+<section id="today" class="today" data-year="2026" data-theme="parch">
+  <div class="today-grid">
+    <div class="today-map-wrap">
+      <svg id="todayMap" class="today-map" data-i18n-attr="aria-label:todayAria" aria-label="Mapa de la City con restos romanos visitables"></svg>
+      <div class="layer-toggles" id="layerToggles"></div>
+    </div>
+    <aside class="today-panel" id="todayPanel">
+      <p class="step-k" data-i18n="todayK">Selecciona un punto</p>
+      <p data-i18n="todayP">Cada marcador es un lugar donde Londinium ha aparecido. Muchos se pueden visitar.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ======= EPÍLOGO ======= -->
+<section id="epilogue" class="epilogue" data-year="2026" data-theme="night">
+  <h2 data-i18n="epiTitle">En resumen</h2>
+  <div class="was-wasnt" data-i18n="epiLists">
+    <div>
+      <p class="step-k">Londinium fue</p>
+      <ul>
+        <li>Una fundación romana de hacia el 47–50 d.C., nacida en torno a un puente y un puerto.</li>
+        <li>Una ciudad de comerciantes que ardió en el 60/61 y renació como centro de gobierno.</li>
+        <li>La mayor ciudad de Britannia: entre 25.000 y 60.000 habitantes en su apogeo, muchos más que los que viven hoy en la City.</li>
+        <li>Una ciudad amurallada desde c. 200, con 134 ha, cuatro puertas principales y un muro que aún marca la City.</li>
+        <li>Una ciudad que se vació lentamente entre los siglos III y V, hasta quedar en ruinas.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="step-k">Londinium no fue</p>
+      <ul class="no">
+        <li>Una ciudad celta anterior a Roma, ni la obra de Bruto de Troya o del rey Lud (aunque su nombre sí es britónico).</li>
+        <li>La primera capital de Britannia (lo fue Colchester).</li>
+        <li>El escenario de la batalla final de Boudica, ni su tumba, en King’s Cross.</li>
+        <li>Una ciudad abandonada de golpe en el 410.</li>
+        <li>El origen directo del trazado de las calles de hoy, salvo puertas y pocos ejes.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="timeline" id="timeline"></div>
+  <footer class="sources" data-i18n="sources">
+    <p class="step-k">Fuentes y lecturas</p>
+    <p>Tácito, <i>Anales</i> XIV; C. Ross y J. Clark (eds.), <i>London: The Illustrated History</i>, Museum of London (Allen Lane, 2008; Penguin, 2011), cap. «Roman London», pp. 26–49; Wikipedia, «Londinium» (en inglés); MOLA (Museum of London Archaeology), informes de Bloomberg, Poultry y Liberty of Southwark; R. S. O. Tomlin, <i>Roman London’s First Voices</i> (2016); P. Marsden, <i>A Ship of the Roman Period, from Blackfriars</i>; London Museum; Historic England; British Museum; D. Perring, <i>London in the Roman World</i> (2022). Los mapas y modelos son reconstrucciones aproximadas hechas en código; las cifras de población y tonelaje son estimaciones.</p>
+  </footer>
+</section>
+
+</main>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
