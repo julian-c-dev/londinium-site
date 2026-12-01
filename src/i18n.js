@@ -48,5 +48,7 @@ export function mountSwitch() {
   el.setAttribute('aria-label', T('Idioma', 'Language'));
   el.innerHTML = ['es', 'en'].map((l) => `<button lang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('');
   el.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setLang(b.lang); });
-  document.body.appendChild(el);
+  let bar = document.querySelector('.top-controls');
+  if (!bar) { bar = document.createElement('div'); bar.className = 'top-controls'; document.body.appendChild(bar); }
+  bar.appendChild(el);
 }

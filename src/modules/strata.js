@@ -5,24 +5,42 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 // Columna estratigráfica idealizada de la City (profundidades orientativas).
 export const LAYERS = [
   { from: -1.2, to: 0, name: T('Aire', 'Air'), year: 2026, color: '#1a1512', sky: true },
-  { from: 0, to: 0.5, name: T('Asfalto y hormigón', 'Tarmac and concrete'), year: 2026, when: '2026', color: '#3d3b38', c: '#bdb6aa',
-    text: T('La calle de hoy. Debajo, cables, tuberías y cimientos de oficinas.', 'Today’s street. Beneath it, cables, pipes and office foundations.') },
-  { from: 0.5, to: 1.6, name: T('Londres victoriano y georgiano', 'Georgian and Victorian London'), year: 1850, when: '1700 – 1900', color: '#5a4636', c: '#d4a373',
-    text: T('Sótanos de ladrillo, loza, pipas de arcilla. Cada siglo levanta el suelo unos centímetros.', 'Brick cellars, china, clay pipes. Every century raises the ground a few centimetres.') },
-  { k: 'fire', from: 1.6, to: 2.0, name: T('Gran Incendio', 'Great Fire'), year: 1666, when: '1666', color: '#2b2420', c: '#ff8a4c',
-    text: T('Una capa de ceniza y escombro quemado. No es la primera vez que la ciudad arde.', 'A layer of ash and burnt rubble. Not the first time the city has burned.') },
-  { from: 2.0, to: 3.4, name: T('Londres medieval', 'Medieval London'), year: 1200, when: '886 – 1600', color: '#6b543d', c: '#c9a76b',
-    text: T('Pozos negros, suelos de iglesia, cimientos de piedra. La ciudad vuelve a llenar el recinto romano.', 'Cesspits, church floors, stone foundations. The city fills the Roman walls again.') },
-  { k: 'dark', from: 3.4, to: 4.1, name: T('Tierra oscura', 'Dark earth'), year: 700, when: T('s. III – IX', '3rd – 9th c.'), color: '#29231e', c: '#9c9384',
-    text: T('Tierra negra y homogénea. Empezó a formarse ya en época romana, en huertos y solares vacíos, y siguió durante siglos de abandono.', 'Black, even soil. It began to form in Roman times, in gardens and empty plots, and kept building up through centuries of abandonment.') },
-  { k: 'roman', from: 4.1, to: 5.9, name: 'Londinium', year: 200, when: T('c. 70 – 400 d.C.', 'c. AD 70 – 400'), color: '#8a6a4b', c: '#e3b27a',
-    text: T('Suelos de mortero, mosaicos, muros de ragstone, monedas, ánforas. Varias ciudades romanas apiladas.', 'Mortar floors, mosaics, ragstone walls, coins, amphorae. Several Roman cities stacked on top of each other.') },
-  { from: 5.9, to: 6.25, name: T('Capa roja de Boudica', 'Boudica’s red layer'), year: 61, when: T('60 / 61 d.C.', 'AD 60 / 61'), color: '#9c3a22', c: '#ff6a2b',
-    text: T('Barro de paredes cocido por el incendio. Una fecha exacta escrita en la tierra.', 'Wall clay baked by the fire. An exact date written in the ground.') },
-  { from: 6.25, to: 6.7, name: T('El primer Londinium', 'The first Londinium'), year: 50, when: T('c. 47 – 60 d.C.', 'c. AD 47 – 60'), color: '#7c6448', c: '#e3b27a',
-    text: T('Desagües de madera, cimientos de casas de barro. El principio de todo.', 'Timber drains, footings of clay houses. The beginning of it all.') },
+  { from: 0, to: 0.5, name: T('Asfalto y hormigón', 'Tarmac and Concrete'), year: 2026, when: '2026', color: '#3d3b38', c: '#bdb6aa',
+    text: T('Arriba está la ciudad actual. Bajo el asfalto se extiende una maraña de cables, fibra óptica, tuberías de gas y agua. Gran parte de la City fue reconstruida tras los bombardeos del Blitz (1940–41). Al excavar los cimientos de los nuevos edificios, volvió a salir a la luz lo que permanecía oculto bajo tierra: así se descubrió el templo de Mitra en 1954.',
+      'Above lies the city we know today. Beneath the tarmac stretches a maze of cables, fibre-optic lines, gas pipes and water mains. Much of the City was rebuilt following the Blitz of 1940–41. As foundations were dug for new buildings, the buried past came to light once more. That is how the Temple of Mithras was discovered in 1954.'),
+    finds: T(['Cimientos de hormigón', 'Conducciones', 'Escombros del Blitz'], ['Concrete foundations', 'Underground utilities', 'Blitz rubble']) },
+  { from: 0.5, to: 1.6, name: T('Londres georgiano y victoriano', 'Georgian and Victorian London'), year: 1850, when: '1700–1900', color: '#5a4636', c: '#d4a373',
+    text: T('Bajo las calles se suceden sótanos de ladrillo, pozos negros y nuevas alcantarillas. Tras el Gran Hedor de 1858, se construye el sistema de saneamiento de Bazalgette. Generación tras generación, la basura y los escombros se acumulan, elevando el nivel del suelo. Las pipas de arcilla, la loza estampada y los objetos de uso cotidiano permiten fechar estos estratos con una precisión de apenas unas décadas.',
+      'Beneath the streets, brick cellars, cesspits and new sewer systems began to reshape the underground city. Following the Great Stink of 1858, Joseph Bazalgette’s vast sewer network transformed London’s sanitation. Generation after generation added rubbish and building debris, gradually raising the ground level. Clay pipes, decorated pottery and everyday objects allow archaeologists to date these layers, sometimes to within just a few decades.'),
+    finds: T(['Pipas de arcilla', 'Loza estampada', 'Conchas de ostra', 'Botellas'], ['Clay pipes', 'Transfer-printed pottery', 'Oyster shells', 'Bottles']) },
+  { k: 'fire', from: 1.6, to: 2.0, name: T('El Gran Incendio', 'The Great Fire'), year: 1666, when: '1666', color: '#2b2420', c: '#ff8a4c',
+    text: T('El 2 de septiembre de 1666, el fuego comienza en una panadería de Pudding Lane y se extiende sin control. En apenas cuatro días destruye unas 13.200 casas, 87 iglesias parroquiales y la antigua catedral de San Pablo. Bajo la ciudad queda una capa de ceniza, carbón y tejas calcinadas. Sobre ella se reconstruirá el Londres de ladrillo de Christopher Wren.',
+      'On 2 September 1666, fire broke out in a bakery on Pudding Lane and quickly spread beyond control. In just four days, it destroyed around 13,200 houses, 87 parish churches and the old St Paul’s Cathedral. Beneath the city, it left a layer of ash, charcoal and burnt roof tiles. Above it, Christopher Wren’s brick-built London would rise.'),
+    finds: T(['Carbón', 'Tejas quemadas', 'Vidrio fundido'], ['Charcoal', 'Burnt roof tiles', 'Molten glass']) },
+  { from: 2.0, to: 3.4, name: T('Londres medieval', 'Medieval London'), year: 1200, when: '886–1600', color: '#6b543d', c: '#c9a76b',
+    text: T('En el año 886, Alfredo el Grande recupera el antiguo recinto amurallado romano y la ciudad comienza a renacer dentro de sus murallas. Surgen casas de madera sobre cimientos de piedra y crecen los pozos, las letrinas y las iglesias parroquiales. Hacia 1300, unas 80.000 personas viven aquí, mientras los muelles ganan terreno al Támesis mediante sucesivos rellenos.',
+      'In AD 886, Alfred the Great reoccupied the old Roman walled enclosure, and the city began to flourish once more within its ancient defences. Timber houses rose on stone foundations, while wells, cesspits and parish churches spread throughout the streets. By around 1300, some 80,000 people lived here, as the riverfront expanded out into the Thames through successive layers of reclaimed land.'),
+    finds: T(['Zapatos de cuero', 'Cerámica vidriada', 'Insignias de peregrino', 'Monedas'], ['Leather shoes', 'Glazed pottery', 'Pilgrim badges', 'Coins']) },
+  { k: 'dark', from: 3.4, to: 4.1, name: T('Tierra oscura', 'The Dark Earth'), year: 700, when: T('Siglos III–IX', '3rd–9th centuries'), color: '#29231e', c: '#9c9384',
+    text: T('Una capa oscura y homogénea comienza a cubrir las ruinas romanas. Durante siglos se acumulan madera podrida, paja, restos de viviendas, huertos y basura. Su formación comienza en época romana y continúa durante el abandono de la ciudad. Mientras tanto, los sajones establecen nuevos asentamientos fuera de las antiguas murallas, en Lundenwic, cerca del actual Covent Garden.',
+      'A dark, remarkably uniform layer gradually began to cover the Roman ruins. Over centuries, it accumulated decaying timber, thatch, household waste, garden soil and rubbish. Its formation began in Roman times and continued as the city declined. Meanwhile, the Saxons established new settlements beyond the old Roman walls, in Lundenwic, near today’s Covent Garden.'),
+    finds: T(['Restos orgánicos', 'Cerámica tardorromana', 'Huesos de animales'], ['Organic remains', 'Late Roman pottery', 'Animal bones']) },
+  { k: 'roman', from: 4.1, to: 5.9, name: T('Londinium romana', 'Roman Londinium'), year: 200, when: T('c. 70–400 d. C.', 'c. AD 70–400'), color: '#8a6a4b', c: '#e3b27a',
+    text: T('Sobre las ruinas surge una nueva ciudad, y después otra. Cada reconstrucción se levanta sobre los restos de la anterior. Aparecen suelos de mortero y mosaico, paredes pintadas, muros de piedra de ragstone de Kent y tejados de teja. Hacia el año 125, un gran incendio deja una nueva capa de restos quemados.',
+      'A new city rose from the ruins, and then another. Each rebuilding phase was laid over the remains of the one before it. Mortar and mosaic floors, painted walls, Kentish ragstone buildings and tiled roofs transformed the city. Around AD 125, a major fire left yet another layer of destruction buried beneath the streets.'),
+    finds: T(['Mosaicos', 'Terra sigillata', 'Ánforas', 'Monedas', 'Tablillas de escritura'], ['Mosaics', 'Terra sigillata', 'Amphorae', 'Coins', 'Writing tablets']) },
+  { from: 5.9, to: 6.25, name: T('La capa roja de Boudica', 'Boudica’s Red Layer'), year: 61, when: T('60–61 d. C.', 'AD 60–61'), color: '#9c3a22', c: '#ff6a2b',
+    text: T('La rebelión de Boudica arrasa Londinium y reduce gran parte de la ciudad a cenizas. El fuego calcina el barro de las paredes y deja una característica capa rojiza, de apenas unos centímetros, que aparece por toda la City. Un horizonte arqueológico que permite fechar con gran precisión los restos que la rodean.',
+      'Boudica’s rebellion swept through Londinium, leaving much of the city in ruins. The flames baked the clay walls red, creating a distinctive layer, just a few centimetres thick, found across the City. This archaeological horizon provides a remarkably precise marker for dating the remains above and below it.'),
+    finds: T(['Barro cocido rojo', 'Cerámica quemada', 'Granos carbonizados'], ['Red-baked clay', 'Burnt pottery', 'Carbonised grains']) },
+  { from: 6.25, to: 6.7, name: T('El primer Londinium', 'The First Londinium'), year: 50, when: T('c. 47–60 d. C.', 'c. 47–60 AD'), color: '#7c6448', c: '#e3b27a',
+    text: T('Londinium nace hacia el año 47, junto al primer puente sobre el Támesis. Un desagüe de madera, fechado mediante dendrocronología en el año 47 d. C., confirma la antigüedad de sus primeros asentamientos. A su alrededor surgen calzadas de grava, casas de barro y madera, almacenes y el primer puerto.',
+      'Londinium emerged around AD 47, beside the first bridge across the Thames. A timber drain, dated to AD 47 through dendrochronology, confirms the age of its earliest settlement. Around it, gravel roads, timber-and-clay houses, warehouses and the first harbour began to take shape.'),
+    finds: T(['Desagües de madera', 'Calzadas de grava', 'Cerámica importada'], ['Timber drains', 'Gravel roads', 'Imported pottery']) },
   { k: 'gravel', from: 6.7, to: 8.2, name: T('Grava natural del Támesis', 'Natural Thames gravel'), year: 43, when: T('antes del 47 d.C.', 'before AD 47'), color: '#b59a6c', c: '#f0dcb0',
-    text: T('Grava y arena depositadas por el río durante la Edad de Hielo. Debajo de esto, no hay ciudad.', 'Gravel and sand laid down by the river in the Ice Age. Below this, there is no city.') },
+    text: T('Grava y arena que el Támesis depositó durante la Edad de Hielo, coronadas por un limo fino (brickearth). Forman las dos colinas secas, Ludgate Hill y Cornhill, que hicieron posible la ciudad. Debajo está la arcilla de Londres, de unos 50 millones de años. Aquí ya no hay ciudad.',
+      'Gravel and sand laid down by the Thames in the Ice Age, capped by fine silt (brickearth). They form the two dry hills, Ludgate Hill and Cornhill, that made the town possible. Beneath lies the London Clay, some 50 million years old. Here, there is no city any more.'),
+    finds: T(['grava', 'arena', 'brickearth'], ['gravel', 'sand', 'brickearth']) },
 ];
 
 const noise = (seed, base) =>
@@ -47,13 +65,17 @@ export function initStrata() {
     if (!L.sky) {
       d.style.setProperty('--tex', noise(i + 2, i === 3 || i === 5 ? 0.04 : 0.9));
     }
+    if (L.sky) { // el título «Nivel de la calle actual» sigue encima del asfalto y se va por arriba al bajar
+      d.innerHTML = `<p class="street-title in-strata">${T('Nivel de la calle actual', 'Today’s street level')}</p>`;
+    }
     col.appendChild(d);
 
     if (!L.sky) {
       const n = document.createElement('div');
       n.className = 'strata-note';
       n.style.setProperty('--c', L.c);
-      n.innerHTML = `<span class="k">${L.when} · ${fmt(L.from, 1)}–${fmt(L.to, 1)} m</span><h4>${L.name}</h4><p>${L.text}</p>`;
+      n.innerHTML = `<span class="k">${L.when} · ${fmt(L.from, 1)}–${fmt(L.to, 1)} m</span><h4>${L.name}</h4><p>${L.text}</p>` +
+        (L.finds ? `<p class="sf-k">${T('Qué aparece', 'What we find')}</p><ul class="strata-finds">${L.finds.map((f) => `<li>${f}</li>`).join('')}</ul>` : '');
       notesEl.appendChild(n);
     }
   });

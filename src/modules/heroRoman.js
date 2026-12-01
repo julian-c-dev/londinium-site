@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { T } from '../i18n.js';
+import legionarySheet from '../assets/legionary-cloak.webp';
 
 // Portada: Londinium hacia el 150 d.C., visto desde la orilla sur al atardecer.
 // Tres capas SVG con parallax; al bajar, la tierra sube y entierra la ciudad.
@@ -25,7 +26,11 @@ function house(x, w, h, col) {
   const roofH = w * 0.32;
   let s = `<rect x="${x}" y="${g - h}" width="${w}" height="${h + 40}" fill="${col}"/>`;
   s += `<path d="M${x - 2} ${g - h} L${x + w / 2} ${g - h - roofH} L${x + w + 2} ${g - h} Z" fill="${col}"/>`;
-  if (rnd() < 0.22) s += `<rect x="${x + w * 0.3}" y="${g - h * 0.6}" width="3" height="4" fill="${C.lamp}" opacity="${0.5 + rnd() * 0.5}"/>`;
+  const nWin = rnd() < 0.6 ? (w > 22 && rnd() < 0.5 ? 2 : 1) : 0;
+  for (let i = 0; i < nWin; i++) {
+    const wx = x + w * (nWin === 2 ? 0.22 + i * 0.42 : 0.3 + rnd() * 0.3);
+    s += `<rect x="${wx.toFixed(1)}" y="${(g - h * (0.45 + rnd() * 0.25)).toFixed(1)}" width="3" height="4" fill="${C.lamp}" opacity="${(0.55 + rnd() * 0.45).toFixed(2)}"/>`;
+  }
   return s;
 }
 
@@ -54,6 +59,46 @@ function basilica(x0) {
   return s;
 }
 
+// Templo dórico: gradas, columnas acanaladas sin basa, capitel liso, triglifos y frontón
+function doricTemple(cx) {
+  const g = groundY(cx) + 2, n = 6, w = 116, col = C.mid2, ch = 42;
+  let s = '';
+  for (let i = 0; i < 3; i++) s += `<rect x="${cx - w / 2 - 12 + i * 4}" y="${g - 4 - i * 4}" width="${w + 24 - i * 8}" height="${44 + i * 4}" fill="${col}"/>`;
+  const top = g - 12 - ch, gap = (w - 10) / (n - 1);
+  for (let i = 0; i < n; i++) {
+    const x = cx - w / 2 + 5 + i * gap;
+    s += `<path d="M${x - 4.6} ${g - 12} L${x - 3.6} ${top + 4} L${x + 3.6} ${top + 4} L${x + 4.6} ${g - 12} Z" fill="${col}"/>`;
+    s += `<path d="M${x - 1.6} ${g - 13} V${top + 6} M${x + 1.6} ${g - 13} V${top + 6}" stroke="${C.mid}" stroke-width=".7" opacity=".7"/>`;
+    s += `<path d="M${x - 3.8} ${top + 4} Q${x} ${top + 6} ${x + 3.8} ${top + 4} L${x + 5.6} ${top + 1.5} L${x - 5.6} ${top + 1.5} Z" fill="${col}"/>`;
+    s += `<rect x="${x - 6}" y="${top - 1}" width="12" height="2.6" fill="${col}"/>`;
+  }
+  const ax = cx - w / 2 - 6, aw = w + 12;
+  s += `<rect x="${ax}" y="${top - 8}" width="${aw}" height="7" fill="${col}"/>`;
+  s += `<rect x="${ax}" y="${top - 17}" width="${aw}" height="9" fill="${col}"/>`;
+  for (let x = ax + 3; x < ax + aw - 4; x += 9.6) s += `<rect x="${x}" y="${top - 16}" width="4" height="7" fill="${C.mid}" opacity=".75"/>`;
+  s += `<rect x="${ax - 3}" y="${top - 20}" width="${aw + 6}" height="3" fill="${col}"/>`;
+  s += `<path d="M${ax - 3} ${top - 20} L${cx} ${top - 40} L${ax + aw + 3} ${top - 20} Z" fill="${col}"/>`;
+  s += `<path d="M${cx - 3} ${top - 40} l3 -8 l3 8 Z M${ax - 1} ${top - 20} v-6 h4 v6 M${ax + aw - 3} ${top - 20} v-6 h4 v6" fill="${col}"/>`;
+  return s;
+}
+
+// Columna honoraria coronada por un dios (Júpiter con cetro, brazo tendido), en silueta
+function columnStatue(cx) {
+  const g = groundY(cx) + 2, c = C.mid2;
+  // figura dibujada a escala 1 = 1 unidad, con los pies en (0,0)
+  const god = `<path d="M-3.4 0 C-3.2 -4 -2.6 -8 -2.4 -11 C-3 -12.5 -3.2 -14.5 -2.6 -16 L-1.2 -16.8 L1.4 -16.8 L2.8 -15.6 L2.4 -12 C2.6 -8 3 -4 3.6 0 Z"/>
+    <path d="M-2.6 -15.8 L-5.4 -13.2 L-6.6 -13.6 L-6.8 -12.8 L-5.2 -12.2 L-2.2 -14"/>
+    <path d="M2.6 -15.4 L4.6 -18.6 L5.4 -18.2 L3.4 -14.6 Z"/>
+    <circle cx="0.1" cy="-18.6" r="1.7"/>
+    <rect x="4.6" y="-23" width="0.9" height="23.4"/><circle cx="5.05" cy="-23.4" r="0.9"/>`;
+  return `<g fill="${c}">
+    <rect x="${cx - 6}" y="${g - 6}" width="12" height="8"/><rect x="${cx - 4.6}" y="${g - 8}" width="9.2" height="2.2"/>
+    <path d="M${cx - 2.8} ${g - 8} L${cx - 2.3} ${g - 42} L${cx + 2.3} ${g - 42} L${cx + 2.8} ${g - 8} Z"/>
+    <path d="M${cx - 0.8} ${g - 9} V${g - 41} M${cx + 0.8} ${g - 9} V${g - 41}" stroke="${C.mid}" stroke-width=".45" opacity=".6"/>
+    <path d="M${cx - 2.6} ${g - 42} L${cx - 4.2} ${g - 44} L${cx + 4.2} ${g - 44} L${cx + 2.6} ${g - 42} Z"/><rect x="${cx - 4.6}" y="${g - 45.6}" width="9.2" height="1.8"/>
+    <g transform="translate(${cx} ${g - 45.6}) scale(.92)">${god}</g></g>`;
+}
+
 function amphitheatre(cx) {
   const g = groundY(cx) + 4, w = 120, h = 34, col = C.mid2;
   let s = `<path d="M${cx - w / 2} ${g + 20} V${g - h + 8} Q${cx} ${g - h - 10} ${cx + w / 2} ${g - h + 8} V${g + 20} Z" fill="${col}"/>`;
@@ -68,7 +113,22 @@ function baths(cx) {
 }
 
 function smoke(x, y) {
-  return `<path class="smoke" d="M${x} ${y} c -6 -14 10 -22 2 -38 c -6 -12 8 -20 4 -34" stroke="#c9a08a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".18"/>`;
+  const N = 11, dur = 9 + rnd() * 3;
+  let s = `<g filter="url(#smokeFx)">`;
+  for (let i = 0; i < N; i++) {
+    s += `<circle class="smoke-p" cx="${(x + (rnd() - 0.5) * 3).toFixed(1)}" cy="${y}" r="${(4 + rnd() * 3).toFixed(1)}" fill="#c9a08a" style="animation-duration:${dur.toFixed(1)}s;animation-delay:${(-(i / N) * dur).toFixed(2)}s"/>`;
+  }
+  return s + '</g>';
+}
+
+// Antorcha: poste, llama que tiembla y halo de luz
+function torch(x, h = 14, base = null) {
+  const g = base ?? groundY(x) + 2;
+  return `<g class="torch" style="animation-delay:${(-rnd() * 3).toFixed(2)}s">
+    <circle cx="${x}" cy="${g - h - 3}" r="16" fill="url(#torchGlow)"/>
+    <rect x="${x - 0.9}" y="${g - h}" width="1.8" height="${h}" fill="${C.near}"/>
+    <path class="flame" d="M${x - 2.6} ${g - h} Q${x - 3} ${g - h - 4} ${x} ${g - h - 8} Q${x + 3} ${g - h - 4} ${x + 2.6} ${g - h} Z" fill="#ffd38a"/>
+  </g>`;
 }
 
 function buildFar() {
@@ -83,7 +143,7 @@ function buildMid() {
   for (let x = -20; x <= 1620; x += 10) d += ` L${x} ${groundY(x)}`;
   d += ` L1620 ${H} Z`;
   let s = `<path d="${d}" fill="${C.mid}"/>`;
-  const busy = [[360, 500], [560, 720], [790, 870], [880, 1290]];
+  const busy = [[360, 500], [560, 760], [790, 870], [880, 1290], [1310, 1450]];
   const free = (x, w) => !busy.some(([a, b]) => x + w > a && x < b);
   // casas de fondo (más claras) y delante (más oscuras)
   for (let x = -10; x < 1610;) {
@@ -91,12 +151,15 @@ function buildMid() {
     if (free(x, w) || rnd() < 0.15) s += house(x, w, 10 + rnd() * 12, C.mid2);
     x += w + 2 + rnd() * 6;
   }
-  s += temple(430) + amphitheatre(640) + baths(830) + basilica(1040);
+  s += temple(430) + amphitheatre(640) + baths(830) + basilica(1040) + doricTemple(1380);
   for (let x = -10; x < 1610;) {
     const w = 16 + rnd() * 20;
     if (free(x, w) || rnd() < 0.4) s += house(x, w, 8 + rnd() * 14, C.mid);
     x += w + 1 + rnd() * 4;
   }
+  // escultura: dios sobre columna honoraria
+  s += columnStatue(878);
+  s = `<defs><filter id="smokeFx" x="-200%" y="-200%" width="500%" height="500%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="3.2"/></filter><radialGradient id="torchGlow"><stop offset="0" stop-color="#ffb35c" stop-opacity=".55"/><stop offset=".45" stop-color="#ff8a3a" stop-opacity=".18"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient></defs>` + s;
   [[150, groundY(150) - 28], [520, groundY(520) - 24], [980, groundY(980) - 26], [1420, groundY(1420) - 24]].forEach(([x, y]) => { s += smoke(x, y); });
   return s;
 }
@@ -117,24 +180,24 @@ function buildNear() {
   // río
   s += `<rect x="-10" y="444" width="1620" height="70" fill="url(#riv)"/>`;
   for (let i = 0; i < 40; i++) {
-    const x = 760 + (rnd() - 0.5) * 520, y = 450 + rnd() * 46, w = 20 + rnd() * 70;
+    const x = 300 + (rnd() - 0.5) * 520, y = 450 + rnd() * 46, w = 20 + rnd() * 70;
     s += `<rect class="glint" x="${x}" y="${y}" width="${w}" height="1.6" fill="#ffc07a" opacity="${0.15 + rnd() * 0.4}" style="animation-delay:${(rnd() * 3).toFixed(2)}s"/>`;
   }
-  // puente de madera
+  // puente de madera, con antorchas en los postes
   s += `<rect x="1230" y="408" width="400" height="9" fill="${C.near}"/><rect x="1230" y="398" width="400" height="2" fill="${C.near}"/>`;
   for (let x = 1236; x < 1620; x += 12) s += `<rect x="${x}" y="398" width="1.6" height="10" fill="${C.near}"/>`;
+  [1258, 1352, 1450, 1540].forEach((x) => { s += torch(x, 20, 400); });
   for (let x = 1250; x < 1620; x += 46) s += `<path d="M${x} 417 L${x - 7} 500 M${x} 417 L${x + 7} 500 M${x - 6} 452 L${x + 6} 452" stroke="${C.near}" stroke-width="4"/>`;
-  // barco mercante
-  s += `<g class="ship" transform="translate(470 452)">
+  // barcos mercantes (el segundo, más a la derecha y algo más lejos)
+  const ship = `
     <path d="M-110 0 Q-100 26 -60 28 L80 28 Q118 22 128 -6 L120 -2 Q112 6 96 6 L-96 6 Z" fill="${C.near}"/>
     <path d="M124 -4 q14 -16 2 -30 q-6 8 2 12" stroke="${C.near}" stroke-width="4" fill="none"/>
     <rect x="-2" y="-118" width="4" height="124" fill="${C.near}"/>
     <rect x="-62" y="-112" width="124" height="3" fill="${C.near}"/>
     <path d="M-58 -109 Q0 -98 58 -109 L54 -34 Q0 -24 -54 -34 Z" fill="#2b1c1a"/>
-    <path d="M-100 4 L-118 -30" stroke="${C.near}" stroke-width="4"/>
-  </g>`;
-  // barca con remero
-  s += `<g class="ship ship2" transform="translate(1080 470)"><path d="M-34 0 Q-30 9 -18 10 L22 10 Q32 8 36 -2 Z" fill="${C.near}"/><circle cx="0" cy="-12" r="4" fill="${C.near}"/><rect x="-3" y="-9" width="6" height="10" fill="${C.near}"/><path d="M2 -4 L24 16" stroke="${C.near}" stroke-width="2"/></g>`;
+    <path d="M-100 4 L-118 -30" stroke="${C.near}" stroke-width="4"/>`;
+  s += `<g class="ship" transform="translate(470 452)">${ship}</g>`;
+  s += `<g class="ship ship2" transform="translate(1010 470) scale(.8)">${ship}</g>`;
   // juncos en primer plano (orilla sur)
   let reeds = '';
   for (let i = 0; i < 90; i++) {
@@ -158,56 +221,62 @@ export function initHeroRoman() {
   const strata = document.getElementById('heroStrata');
   const copy = hero.querySelector('.hero-copy'), cue = hero.querySelector('.scroll-cue');
   const buried = document.getElementById('heroBuried');
+  // Legionario en primer plano, de espaldas, mirando la ciudad
+  // (6 fotogramas de la capa al viento; se reproduce una vez cada 10–16 s)
+  near.insertAdjacentHTML('afterend', `<div class="hero-legionary" aria-hidden="true" style="background-image:url(${legionarySheet})"></div>`);
+  const legionary = hero.querySelector('.hero-legionary');
+  const FRAMES = 6, FRAME_MS = 180;
+  const showFrame = (i) => { legionary.style.backgroundPosition = `${(i / (FRAMES - 1)) * 100}% 0`; };
+  const gust = () => {
+    if (!document.hidden && hero.getBoundingClientRect().bottom > 0) {
+      for (let i = 1; i <= FRAMES; i++) setTimeout(() => showFrame(i % FRAMES), i * FRAME_MS);
+    }
+    setTimeout(gust, 10000 + Math.random() * 6000);
+  };
+  showFrame(0);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(gust, 3000);
 
-  // Estratos que se depositan sobre la ciudad (de más antiguo a más reciente).
-  // t0–t1: tramo del scroll en que sube; top: altura final (vh); out: altura tras el ajuste final.
-  const BANDS = [
-    { c: '#29231e', label: T('s. III – IX · tierra oscura', '3rd – 9th c. · dark earth'), year: 600, t0: 0.18, t1: 0.32, top: 88, out: 106 },
-    { c: '#6b543d', label: T('886 – 1600 · Londres medieval', '886 – 1600 · medieval London'), year: 1200, t0: 0.32, t1: 0.45, top: 79, out: 106 },
-    { c: '#2b2420', label: T('1666 · Gran Incendio', '1666 · Great Fire'), year: 1666, t0: 0.45, t1: 0.54, top: 75, out: 106 },
-    { c: '#5a4636', label: T('1700 – 1900 · Londres georgiano y victoriano', '1700 – 1900 · Georgian and Victorian London'), year: 1850, t0: 0.54, t1: 0.68, top: 64, out: 106 },
-    { c: '#3d3b38', label: T('2026 · nivel de la calle', '2026 · street level'), year: 2026, t0: 0.68, t1: 0.82, top: 56, out: 74 },
-  ];
-  const noise = (seed) => `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='${seed}'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")`;
-  const bandEls = BANDS.map((b, i) => {
-    const d = document.createElement('div');
-    d.className = 'hero-band';
-    d.style.background = b.c;
-    d.style.zIndex = String(10 - i); // los más antiguos tapan la parte baja de los nuevos
-    d.style.setProperty('--tex', noise(i + 3));
-    d.innerHTML = `<span>${b.label}</span>`;
-    strata.appendChild(d);
-    return d;
-  });
+  // Segunda parte: la noche cae sobre Londinium, veinte siglos pasan y la ciudad queda bajo el asfalto.
+  // (El skyline moderno está guardado en heroModern.js, sin usar por ahora.)
+  const pin = hero.querySelector('.hero-pin');
+  legionary.insertAdjacentHTML('afterend', '<div class="hero-night"></div>');
+  const night = pin.querySelector('.hero-night');
+  const later = document.getElementById('heroLater');
+  const roman = [far, mid, near, legionary, sun];
 
+  // sube el asfalto (nivel de la calle) hasta donde empieza el descenso: 74vh
+  const street = document.createElement('div');
+  street.className = 'hero-band';
+  street.style.background = '#3d3b38';
+  street.style.setProperty('--tex', `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")`);
+  street.innerHTML = `<p class="street-title">${T('Nivel de la calle actual', 'Today’s street level')}</p>`;
+  strata.appendChild(street);
+
+  gsap.set([later, buried], { yPercent: -50 }); // centrados en vertical, ocupen una o dos líneas
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
       trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 0.5,
-      onUpdate: (st) => {
-        let y = 150;
-        BANDS.forEach((b) => { if (st.progress > (b.t0 + b.t1) / 2) y = b.year; });
-        hero.dataset.year = String(y);
-      },
+      onUpdate: (st) => { hero.dataset.year = st.progress > 0.4 ? '2026' : '150'; },
     },
   });
-  tl.to(copy, { opacity: 0, y: -60, duration: 0.22 }, 0)
-    .to(cue, { opacity: 0, duration: 0.08 }, 0)
-    .to(far, { yPercent: 2, duration: 1 }, 0)
-    .to(mid, { yPercent: 3, duration: 1 }, 0)
-    .to(near, { yPercent: 5, duration: 1 }, 0)
-    .to(sun, { yPercent: 40, opacity: 0, duration: 0.4 }, 0.35)
-    .to(sky, { '--dark': 1, duration: 0.4 }, 0.45)
-    .to([far, mid, near], { opacity: 0, duration: 0.15 }, 0.72);
-  BANDS.forEach((b, i) => {
-    tl.fromTo(bandEls[i], { top: '100vh' }, { top: `${b.top}vh`, duration: b.t1 - b.t0, ease: 'power2.out' }, b.t0);
-    tl.fromTo(bandEls[i].querySelector('span'), { opacity: 0 }, { opacity: 1, duration: 0.05 }, b.t0 + 0.03);
-    if (b.out !== b.top) tl.to(bandEls[i], { top: `${b.out}vh`, duration: 0.14, ease: 'power1.in' }, 0.86);
-    if (i < BANDS.length - 1) tl.to(bandEls[i].querySelector('span'), { opacity: 0, duration: 0.05 }, 0.86);
-    else tl.to(bandEls[i].querySelector('span'), { opacity: 0, duration: 0.06 }, 0.92);
-  });
-  tl.fromTo(buried, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.14 }, 0.6)
-    .to(buried, { opacity: 0, duration: 0.1 }, 0.9)
+  // 1 · el sol se pone y Londinium se difumina hasta la noche
+  tl.to(copy, { opacity: 0, y: -60, duration: 0.12 }, 0)
+    .to(cue, { opacity: 0, duration: 0.06 }, 0)
+    .to(sun, { yPercent: 70, duration: 0.24 }, 0.05)
+    .fromTo(roman, { filter: 'blur(0px)' }, { filter: 'blur(14px)', duration: 0.24 }, 0.12)
+    .to([far, mid, near, legionary], { yPercent: 4, duration: 0.24 }, 0.12)
+    .to(roman, { opacity: 0, duration: 0.14 }, 0.22)
+    .to(night, { opacity: 1, duration: 0.16 }, 0.2)
+  // 2 · pantalla de noche: «Veinte siglos después…» se queda un buen rato, se desvanece y en su lugar surge la frase final
+    .fromTo(later, { opacity: 0, filter: 'blur(10px)', letterSpacing: '0.12em', scale: 0.96 }, { opacity: 1, filter: 'blur(0px)', letterSpacing: '0.02em', scale: 1, duration: 0.1, ease: 'power2.out' }, 0.28)
+    .to(later, { opacity: 0, filter: 'blur(12px)', letterSpacing: '0.18em', scale: 1.04, duration: 0.08, ease: 'power1.in' }, 0.56)
+    .fromTo(buried, { opacity: 0, filter: 'blur(14px)', scale: 1.08 }, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: 0.1, ease: 'power2.out' }, 0.6)
+    .to(buried, { opacity: 0, filter: 'blur(12px)', letterSpacing: '0.12em', scale: 1.04, duration: 0.08, ease: 'power1.in' }, 0.76)
+  // 3 · sube el asfalto con su título encima; en el descenso sigue pegado a la calle y se va por arriba
+    .fromTo(street, { top: '100vh' }, { top: '74vh', duration: 0.18, ease: 'power1.out' }, 0.8)
+    .fromTo(street.querySelector('.street-title'), { opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0px)', duration: 0.08 }, 0.84)
+    .to(sky, { '--dark': 1, duration: 0.01 }, 0.8)
+    .to(night, { opacity: 0, duration: 0.12 }, 0.84)
     .to({}, { duration: 0.01 }, 1);
 }
-

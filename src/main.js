@@ -1,7 +1,9 @@
 import './style.css';
-import { applyHTML, mountSwitch, era } from './i18n.js';
+import { applyHTML, mountSwitch, era, T } from './i18n.js';
+import { initFootnotes } from './modules/footnotes.js';
 applyHTML();
 mountSwitch();
+initFootnotes();
 history.scrollRestoration = 'manual';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -40,17 +42,25 @@ if (!reduced) {
 const hudYear = document.getElementById('hudYear');
 const hudFill = document.getElementById('hudFill');
 const hud = document.querySelector('.hud');
-document.getElementById('hudEra').textContent = era;
+const hudEra = document.getElementById('hudEra');
+hudEra.textContent = era;
 const yearObj = { v: 150 };
 let yearTween;
-function setYear(y) {
+// Años negativos = antes de Cristo (no hay año 0: del -1 se pasa al 1)
+function showYear(v) {
+  const n = Math.round(v) || 1;
+  hudYear.textContent = Math.abs(n);
+  hudEra.textContent = n < 0 ? T('a.C.', 'BC') : era;
+}
+function setYear(y, intro = false) {
   y = Number(y);
   if (yearTween) yearTween.kill();
   yearTween = gsap.to(yearObj, {
-    v: y, duration: Math.abs(y - yearObj.v) > 500 ? 1.2 : 0.8, ease: 'power2.out',
-    onUpdate: () => { hudYear.textContent = Math.round(yearObj.v); },
+    v: y, duration: intro ? 1.6 : Math.abs(y - yearObj.v) > 500 ? 1.2 : 0.8, ease: intro ? 'power1.out' : 'power2.out',
+    onUpdate: () => showYear(yearObj.v),
   });
-  const p = Math.max(0, Math.min(1, (y - 43) / (450 - 43)));
+  // la barra va del 55 a.C. (preámbulo de César) al 450 d.C.; arranca con un mínimo visible: «acabamos de empezar a contar»
+  const p = Math.max(0.025, Math.min(1, (y + 55) / (450 + 55)));
   hudFill.style.width = `${y > 1000 ? 100 : p * 100}%`;
   hud.classList.toggle('modern', y > 1000);
 }
@@ -60,7 +70,19 @@ function setYear(y) {
 const yearEls = [...document.querySelectorAll('[data-year]')];
 const themeEls = [...document.querySelectorAll('main > section[data-theme], .card[data-theme]')];
 let curYear = null;
+// El contador aparece al empezar el preámbulo de César (55 a.C.); en la portada no se ve.
+const hudStart = document.querySelector('[data-hud-start]');
+let hudOn = false;
 function syncHud() {
+  const ref = hudStart || document.querySelector('.chapter-head');
+  const on = !!ref && ref.getBoundingClientRect().top < innerHeight * 0.75;
+  hud.classList.toggle('off', !on);
+  if (on && !hudOn) {
+    // empezar a contar: el número sube desde 0 y la barra arranca vacía
+    hudOn = true; curYear = null; yearObj.v = 0; showYear(0);
+    hudFill.style.transition = 'none'; hudFill.style.width = '0%'; void hudFill.offsetWidth; hudFill.style.transition = '';
+    hud.classList.remove('counting'); void hud.offsetWidth; hud.classList.add('counting');
+  } else if (!on) hudOn = false;
   const line = innerHeight * 0.55;
   let y = null;
   for (const el of yearEls) {
@@ -68,7 +90,7 @@ function syncHud() {
     if (el.getBoundingClientRect().top < line) y = el.dataset.year;
   }
   if (y === null) y = yearEls[0].dataset.year;
-  if (y !== curYear) { curYear = y; setYear(y); }
+  if (y !== curYear) { const intro = curYear === null; curYear = y; setYear(y, intro); }
   let t = null;
   for (const el of themeEls) {
     const r = el.getBoundingClientRect();
@@ -91,6 +113,13 @@ document.querySelectorAll('[data-speed]').forEach((el) => {
     scrollTrigger: { trigger: host, start: host.id === 'hero' ? 'top top' : 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
   });
 });
+// Claudio sube desde abajo, de fondo, al entrar en el capítulo I
+document.querySelectorAll('.ch-claudius').forEach((el) => {
+  gsap.fromTo(el, { yPercent: 45 }, {
+    yPercent: 0, ease: 'none',
+    scrollTrigger: { trigger: el.closest('section'), start: 'top bottom', end: 'center center', scrub: true },
+  });
+});
 // cabeceras de capítulo: entrada del texto
 document.querySelectorAll('.chapter-head .ch-body').forEach((el) => {
   gsap.from(el.children, {
@@ -105,13 +134,26 @@ document.querySelectorAll('.card').forEach((c) => {
 });
 
 // ---------- Navegación de capítulos ----------
+// Al saltar, las secciones que se inicializan por el camino (mapas, 3D, pines) cambian la altura de la página
+// y el destino se desplaza. Por eso, al acabar el desplazamiento se comprueba y se corrige hasta llegar.
+function goTo(el, tries = 0) {
+  if (!lenis) { el.scrollIntoView({ behavior: 'smooth' }); return; }
+  lenis.scrollTo(el, {
+    duration: tries ? 0.6 : 1.4, force: true, lock: true,
+    easing: (t) => 1 - Math.pow(1 - t, 3),
+    onComplete: () => {
+      ScrollTrigger.refresh();
+      requestAnimationFrame(() => { if (Math.abs(el.getBoundingClientRect().top) > 4 && tries < 4) goTo(el, tries + 1); });
+    },
+  });
+}
 const nav = document.getElementById('chapNav');
 document.querySelectorAll('[data-chapter]').forEach((el, i) => {
   if (!el.id) el.id = `cap-${i}`;
   const a = document.createElement('a');
   a.href = `#${el.id}`;
   a.innerHTML = `<span>${el.dataset.chapter}</span><i></i>`;
-  a.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: 'smooth' }); });
+  a.addEventListener('click', (e) => { e.preventDefault(); goTo(el); });
   nav.appendChild(a);
   const next = el.nextElementSibling;
   ScrollTrigger.create({
@@ -133,6 +175,7 @@ const lazy = (sel, fn) => {
 initHeroRoman();
 initStrata();
 lazy('#geo', initGeo);
+lazy('#site', initGeo);
 lazy('#city', (el) => initCity(el, { mode: 'rise' }));
 lazy('#roads', initRoads);
 lazy('#port', initPort);

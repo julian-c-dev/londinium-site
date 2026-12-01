@@ -1,42 +1,26 @@
 // English versions of the HTML text (keys = data-i18n in index.html).
-export const EN_HTML = {
+// Los capítulos ya migrados tienen sus textos en contenido/*.md (español e inglés juntos); llegan aquí por el módulo virtual.
+import CONTENIDO_EN from 'virtual:contenido-en';
+
+const BASE = {
   docTitle: 'Londinium — the city six metres beneath London',
-  docDesc: 'The story of Roman London in twelve chapters: where it was, how it was born, burned, grew, was walled in and disappeared — and what is left today.',
+  docDesc: 'The story of Roman London in thirteen chapters: how Rome arrived, where it was, how it was born, burned, grew, was walled in and disappeared — and what is left today.',
   navLabel: 'Chapters',
   hudYear: 'Year',
+  hudRailStart: '55 BC',
 
   heroStreet: '2026 · today’s street level',
-  heroKicker: 'A story in twelve chapters · AD 43 – 450',
-  heroSub: 'This is how it looked from the far bank of the Thames around AD 150. Today it lies some six metres beneath the City of London. It was born as a port, burned, became a provincial capital, shut itself behind a wall and vanished. This is its story.',
-  heroBuried: 'Nineteen centuries of earth later…',
+  heroKicker: 'A story in thirteen chapters · 55 BC – AD 450',
+  heroSub: 'This is how Londinium looked from the far bank of the Thames around AD 150. Born as a Roman port, it was consumed by flames, rose again to become the capital of Britannia and grew behind mighty walls. Over the centuries it fell into oblivion. This is its story.',
+  heroLater: 'Twenty centuries later…',
+  heroBuried: 'Londinium lies buried<br>beneath the tarmac of London.',
   scrollCue: 'Scroll down. Literally.',
-  depthUnit: 'm below the street',
+  depthUnit: 'below the street',
   strataCaveat: 'Approximate depths: depending on the spot, the Roman level lies 3 to 8 m below today’s City streets.',
 
-  ch1meta: 'Chapter I · AD 43',
-  ch1title: 'A place without a city',
-  ch1lede: 'Before Rome there was no London. There was a river, two gravel hills and a tide.',
-  geoAria: 'Map zooming from the Roman Empire to the site of Londinium',
-  siteAria: 'Map of the site of Londinium before the city',
-  geo0: `<p class="step-k">The Empire · AD 43</p>
-      <p>Emperor Claudius needs a victory. He sends four legions and auxiliary troops — some <strong>40,000 men</strong> — to an island at the edge of the known world.</p>
-      <div class="stat-row"><div class="stat"><b>≈ 40,000</b><span>soldiers in the invasion</span></div><div class="stat"><b>1,400 km</b><span>from Rome to the Channel, as the crow flies</span></div></div>`,
-  geo1: `<p class="step-k">Britannia</p>
-      <p>The island is not empty: it has kingdoms with their own capitals. The richest, <strong>Camulodunum</strong> (Colchester), becomes the first Roman capital. Where London stands today, there is no town at all.</p>`,
-  geo2: `<p class="step-k">The Thames</p>
-      <p>The river is a highway into the interior. When the town was founded, the tide reached Westminster, so seagoing ships could ride it upstream. And this is the furthest point east where the valley narrows enough to build a bridge.</p>
-      <p class="aside">Centuries later the river level fell and the tidal head retreated eastwards: Londinium’s quays could no longer take large ships. Another reason for its decline.</p>`,
-  geo3: `<p class="step-k">The exact spot</p>
-      <p>Two hills of dry gravel — <strong>Cornhill</strong> and <strong>Ludgate Hill</strong> — a stream between them, the <strong>Walbrook</strong>, and opposite, sandy islands among the marshes. Firm ground on both banks: the perfect place for a bridge and a port.</p>
-      <p class="aside">The Roman Thames was some 100 m wider and shallower than today’s; the north bank lay inland of the modern riverside. On the south bank, two gravel islands covered <strong>32 ha</strong>: almost as much as a small Roman town.</p>`,
-  geo4: `<p class="step-k">What it was not</p>
-      <ul class="nots">
-        <li><s>An earlier Celtic settlement</s> — there is no trace of a significant community beneath the City before Rome.</li>
-        <li><s>A legionary fortress</s> — there are ditches from a Claudian-era camp and the debate is still open, but most historians see a civilian, commercial foundation.</li>
-        <li><b>It was a crossing:</b> of river and roads, born for trade.</li>
-      </ul>`,
 
-  ch2meta: 'Chapter II · c. AD 47 – 60',
+
+  ch2meta: 'Chapter III · c. AD 47 – 60',
   ch2title: 'A bridge, a port, a street',
   ch2lede: 'Londinium was not founded by decree. It grew because it was a good place to do business.',
   dragHint: 'Drag to rotate',
@@ -89,7 +73,7 @@ export const EN_HTML = {
       <p>Emperor Hadrian visits the city in 122, on his way to his wall in the north. Soon afterwards a great fire — or several — sweeps through whole districts north of the river. No written source mentions it: it is given away by <strong>burnt stocks of unsold pottery</strong> in shops and warehouses at Regis House and Bucklersbury, dated around 120–125. The city rises again.</p>
       <div class="stat-row"><div class="stat"><b>Bronze head</b><span>A portrait of Hadrian was found in the Thames. It is now in the British Museum.</span></div></div>`,
 
-  ch5meta: 'Chapter V · 1st – 2nd century AD',
+  ch5meta: 'Chapter VI · 1st – 2nd century AD',
   ch5title: 'All roads lead from here',
   ch5lede: 'We pull the camera back: the bridge makes Londinium the hub of Britannia.',
   roadsAria: 'Map of the Roman roads of Britannia radiating from Londinium',
@@ -110,7 +94,7 @@ export const EN_HTML = {
   roadsHead: '<th>Road</th><th>To</th><th>Today</th><th class="num">km</th><th class="num">On foot<br><small>30 km/day</small></th><th class="num">Courier<br><small>≈ 75 km/day</small></th>',
   roads2aside: 'Distances measured in code along the approximate route; speeds are indicative.',
 
-  ch6meta: 'Chapter VI · 1st – 3rd century AD',
+  ch6meta: 'Chapter VII · 1st – 3rd century AD',
   ch6title: 'The port at the end of the world',
   ch6lede: 'From the Mediterranean to the Thames: what arrived at Londinium’s timber quays tells us who lived there.',
   tradeAria: 'Map of the trade route of the selected product',
@@ -119,7 +103,7 @@ export const EN_HTML = {
     <div class="stat"><b>Oyster shells, amphorae, pottery</b><span>Imports tell us what the city ate and drank: Spanish olive oil, Gaulish and Italian wine, fish sauces.</span></div>
     <div class="stat"><b>And Britain exported…</b><span>Hunting dogs, slaves, oysters and metal ingots, above all lead from the imperial mines in the Mendips.</span></div>`,
 
-  ch7meta: 'Chapter VII · c. AD 190 – 225',
+  ch7meta: 'Chapter VIII · c. AD 190 – 225',
   ch7title: 'Walled in',
   ch7lede: 'More than a century after Boudica, Londinium surrounds itself with stone. It is built course by course; scroll down to watch.',
   wallSteps: `<p data-w="0"><b>1 · Trench and ditch.</b> A foundation trench is dug and, outside it, a V-shaped ditch.</p>
@@ -134,7 +118,7 @@ export const EN_HTML = {
     <div class="stat"><b>4 + 2</b><span>4 main gates (Ludgate, Newgate, Bishopsgate, Aldgate) and 2 from the old fort, such as Cripplegate. Aldersgate came later. All the names are medieval</span></div>`,
   wallNote: '<span class="tag">Myth</span> “The wall was built to stop Boudica.” <b>False:</b> it went up 130 to 160 years later. Why then? Nobody knows: some link it to the Pictish invasion of the 180s; others to Clodius Albinus, the governor of Britain who tried to become emperor in the 190s. It survived 1,600 years and still marks the edge of the City.',
 
-  ch8meta: 'Chapter VIII · c. AD 240',
+  ch8meta: 'Chapter IX · c. AD 240',
   ch8title: 'A god in the dark',
   ch8lede: 'On the banks of the Walbrook, a small half-sunken temple for a secret cult from the East.',
   mithrasView: 'Temple view',
@@ -159,7 +143,7 @@ export const EN_HTML = {
         <li><b>Christ</b><span>In 314 a bishop of London (Restitutus or Adelphius: the text is damaged) attends the Council of Arles.</span></li>
       </ul>`,
 
-  ch9meta: 'Chapter IX · 2nd – 4th century AD',
+  ch9meta: 'Chapter X · 2nd – 4th century AD',
   ch9title: 'Tesserae',
   ch9lede: 'Wealthy homes were floored with thousands of little stones. Watch a Roman floor being laid, piece by piece.',
   tesserae: 'tesserae',
@@ -170,7 +154,7 @@ export const EN_HTML = {
         <li><b>2022 · Liberty of Southwark</b><span>The largest mosaics found in London for 50 years, from the dining room of a grand house.</span></li>
       </ul>`,
 
-  ch10meta: 'Chapter X · c. AD 250 – 450',
+  ch10meta: 'Chapter XI · c. AD 250 – 450',
   ch10title: 'How a city fades away',
   ch10lede: 'There was no last day. There were two centuries of growing smaller.',
   dec0: `<p class="step-k">c. AD 255 – 300 · A wall on the river</p>
@@ -187,11 +171,11 @@ export const EN_HTML = {
   popTitle: 'Estimated population of Londinium, AD 43 – 500',
   popNote: 'Band: range of published estimates (from over 25,000 according to the Museum of London to 60,000 in other estimates, at the peak around 100–140; perhaps 10,000 before Boudica; after 150 it may have lost up to two thirds). Line: indicative central value. The shape of the curve is more reliable than its numbers. Reference line: City residents in 2021.',
 
-  ch11meta: 'Chapter XI',
+  ch11meta: 'Chapter XII',
   ch11title: 'What people say and what we know',
   ch11lede: 'Tap each card to turn it over.',
 
-  ch12meta: 'Chapter XII · 2026',
+  ch12meta: 'Chapter XIII · 2026',
   ch12title: 'Back to the surface',
   ch12lede: 'We climb six metres. Londinium is still there, in basements, courtyards and Tube stations. This is what you can see.',
   todayAria: 'Map of the City with visitable Roman remains',
@@ -250,3 +234,5 @@ export const EN_HTML = {
   prTitle: 'More and more governors, less and less power for London',
   prNote: 'Approximate boundaries: they are not known exactly. Splitting provinces reduced the risk of a governor rebelling. As Augusta, London was also the seat of the vicar of the whole diocese.',
 };
+
+export const EN_HTML = { ...BASE, ...CONTENIDO_EN };

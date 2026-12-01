@@ -1,0 +1,11 @@
+  geoV: `<p class="step-k">Claudius’s victory · AD 43–46</p>
+        <p>Rome turns the conquest into propaganda. Claudius celebrates a triumph in 44, the Senate decrees him an arch and coins proclaim it across the empire.</p>`,
+  geoVobv: 'Claudius, laureate',
+  geoVrev: 'The “DE BRITANN” arch<sup>1</sup>',
+  geoVex: 'Ex-voto from Rusellae (Tuscany), c. AD 45–46<sup>2</sup>',
+  geoVaside: 'Even in a small Etruscan town, a priest of the imperial cult fulfils his vow “for the British victory” of the emperor.',
+  geoVnotes: `<li>Gold aureus of Claudius struck in Rome around AD 46–50. On the reverse, a triumphal arch topped by an equestrian statue between trophies, inscribed DE BRITANN(IS), “over the Britons”. © The Trustees of the British Museum, CC BY-NC-SA 4.0.</li>
+        <li>Base of an ex-voto from the Augusteum at Rusellae (Roselle), dedicated by Aulus Vicirius Proculus, priest of Augustus and military tribune, “for the British victory”. The inscription gives Claudius his fifth tribunician power (TR·POT·V) and fourth consulship designate (COS·DES·IIII), which places it around AD 45–46, not 43. Photo: Sailko, Wikimedia Commons, CC BY 3.0.</li>`,
+  geoVobvAlt: 'Obverse of a gold aureus with the laureate head of Claudius',
+  geoVrevAlt: 'Reverse of the aureus: triumphal arch with an equestrian statue and the inscription DE BRITANN',
+  geoVexAlt: 'Marble base with a Latin inscription for Claudius’s British victory',

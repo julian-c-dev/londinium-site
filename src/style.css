@@ -63,14 +63,16 @@ canvas.gl:active { cursor: grabbing; }
 .hud {
   position: fixed; left: 18px; bottom: 16px; z-index: 50; color: var(--fg);
   display: flex; flex-direction: column; gap: 4px; pointer-events: none;
-  padding: 10px 14px 18px; background: var(--card); border: 1px solid var(--line); backdrop-filter: blur(8px);
-  transition: background-color .9s, color .9s;
+  padding: 12px 18px 20px; background: var(--fg); color: var(--bg); border: 0; border-left: 4px solid var(--terra-2);
+  box-shadow: 0 10px 30px rgba(0,0,0,.28);
+  transition: background-color .9s, color .9s, opacity .5s;
 }
+.hud.off { opacity: 0; }
 .hud-year { display: flex; align-items: baseline; gap: 8px; }
 .hud-label { opacity: .6; }
-.hud-num { font: 500 28px/1 var(--serif); letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; }
+.hud-num { font: 500 40px/1 var(--serif); letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; }
 .hud-era { opacity: .6; }
-.hud-rail { position: relative; width: 150px; height: 2px; background: var(--line); margin-top: 6px; }
+.hud-rail { position: relative; width: 170px; height: 3px; background: color-mix(in srgb, var(--bg) 28%, transparent); margin-top: 8px; }
 .hud-rail-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--terra-2); transition: width .4s; }
 .hud-rail span { position: absolute; top: 8px; left: calc(var(--p) * 100%); transform: translateX(-50%); font-size: 10px; opacity: .55; }
 .hud.modern .hud-rail-fill { background: var(--fg-2); }
@@ -86,21 +88,29 @@ canvas.gl:active { cursor: grabbing; }
 .chapters-nav a.on i { background: var(--terra-2); border-color: var(--terra-2); opacity: 1; transform: scale(1.3); }
 
 /* ---------- HERO (Londinium c. 150) ---------- */
-.hero { position: relative; height: 210vh; }
+.hero { position: relative; height: 380vh; }
 .hero-pin { position: sticky; top: 0; height: 100vh; min-height: 600px; overflow: hidden; display: grid; place-items: center; }
 .hero-sky { position: absolute; inset: 0; --dark: 0;
-  background: linear-gradient(180deg, #17121b 0%, #2c1d27 22%, #5a2f33 44%, #a3523d 62%, #e0915a 74%, #f1b874 80%); }
+  background: radial-gradient(60% 45% at 6% 66%, rgba(255,170,100,.3), transparent 70%), linear-gradient(180deg, #17121b 0%, #2c1d27 22%, #5a2f33 44%, #a3523d 62%, #e0915a 74%, #f1b874 80%); }
 .hero-sky::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#12100e, #1a1512); opacity: var(--dark); }
-.hero-sun { position: absolute; left: 58%; top: 62%; width: 34vmin; height: 34vmin; transform: translate(-50%, -50%); border-radius: 50%;
+.hero-sun { position: absolute; left: calc(-1vw + 50px + 2vh); top: 58%; width: 34vmin; height: 34vmin; transform: translate(-50%, -50%); border-radius: 50%;
   background: radial-gradient(circle, rgba(255,226,170,1) 0 18%, rgba(255,180,110,.55) 30%, rgba(255,140,80,0) 68%); }
 .hero-layer { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 62vh; will-change: transform; }
 .hero-far { height: 66vh; }
-.hero-mid .smoke { animation: smoke 7s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
-@keyframes smoke { 0%, 100% { transform: translateX(0) scaleY(1); opacity: .14; } 50% { transform: translateX(6px) scaleY(1.12); opacity: .24; } }
+.hero-legionary { position: absolute; left: calc(-1vw + 50px); bottom: -5vh; height: 66vh; aspect-ratio: 341 / 470; z-index: 2; pointer-events: none; will-change: transform;
+  background-size: 600% 100%; background-repeat: no-repeat; filter: drop-shadow(0 0 30px rgba(20,8,6,.45)); }
+@media (max-width: 900px) { .hero-legionary { height: 40vh; left: -6vw; } }
+.hero-mid .smoke-p { animation: puff 8s linear infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
+@keyframes puff { 0% { translate: 0 0; scale: .5; opacity: 0; } 10% { opacity: .3; } 35% { translate: 3px -38px; } 65% { opacity: .16; } 100% { translate: 30px -120px; scale: 3.6; opacity: 0; } }
+.hero-mid .torch, .hero-near .torch { animation: torchGlow 1.6s ease-in-out infinite alternate; }
+.hero-mid .torch .flame, .hero-near .torch .flame { animation: flame .45s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: bottom; }
+@keyframes torchGlow { from { opacity: .8; } to { opacity: 1; } }
+@keyframes flame { from { scale: 1 1; } to { scale: .82 1.22; } }
 .hero-near .glint { animation: glint 3.2s ease-in-out infinite; }
 @keyframes glint { 0%, 100% { opacity: .08; } 50% { opacity: .55; } }
 .hero-near .ship { animation: bob 5s ease-in-out infinite; transform-box: fill-box; }
-.hero-near .ship2 { animation-duration: 3.6s; }
+.hero-near .ship2 { animation: bobSoft 6.2s ease-in-out -1.8s infinite; }
+@keyframes bobSoft { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 1px; rotate: .15deg; } }
 @keyframes bob { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 3px; rotate: .6deg; } }
 .hero-strata { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .hero-band { position: absolute; left: 0; right: 0; top: 100vh; bottom: -40vh; box-shadow: 0 -1px 0 rgba(255,240,220,.12); }
@@ -110,7 +120,18 @@ canvas.gl:active { cursor: grabbing; }
 .hero-sub { max-width: 720px; margin-left: auto; margin-right: auto; font-size: clamp(16px, 1.8vw, 20px); color: #ead9c6; margin-top: 20px; text-shadow: 0 1px 12px rgba(20,10,10,.6); }
 .hero h1 { font-size: clamp(60px, 12.5vw, 190px); line-height: .9; font-variation-settings: 'SOFT' 50, 'WONK' 1; letter-spacing: -.03em; color: #f8eedd; text-shadow: 0 4px 30px rgba(40,10,10,.35); }
 .hero .kicker { color: #f0c07a; margin-bottom: 18px; }
-.hero-buried { position: absolute; z-index: 5; left: 0; right: 0; top: 26%; text-align: center; margin: 0; font: 300 italic clamp(24px, 3.4vw, 44px) var(--serif); color: #e9dcc8; opacity: 0; }
+.hero-night { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: linear-gradient(180deg, #050a18 0%, #0a1430 55%, #11204a 100%); }
+.hero-sky-modern { position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  background: radial-gradient(90% 35% at 55% 95%, rgba(255,190,120,.18), transparent 70%), linear-gradient(180deg, #07122e 0%, #0e2252 30%, #1b3d82 58%, #3d68ad 80%, #6c90c8 100%); }
+.hero-modern-layer { opacity: 0; }
+.hero-modern-layer text { font: 9px var(--mono); letter-spacing: .14em; text-transform: uppercase; fill: #e8dcc8; paint-order: stroke; stroke: rgba(8,10,18,.7); stroke-width: 3px; }
+.hero-modern-layer .beacon { animation: beacon 2.4s steps(1) infinite; }
+@keyframes beacon { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
+.hero-modern-layer .glint { animation: glint 3.2s ease-in-out infinite; }
+.street-title { position: absolute; left: 0; right: 0; bottom: calc(100% + 16px); margin: 0; padding: 0 6vw; text-align: center; font: 300 italic clamp(30px, 4.6vw, 68px)/1.1 var(--serif); color: #f3ead9; text-shadow: 0 2px 24px rgba(5,8,16,.7); }
+.street-title.in-strata { bottom: 16px; }
+.hero-band span { position: absolute; top: 8px; left: 6vw; z-index: 1; font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,240,220,.7); }
+.hero-later, .hero-buried { position: absolute; z-index: 5; left: 0; right: 0; top: 50%; margin: 0; padding: 0 6vw; text-align: center; text-wrap: balance; font: 300 italic clamp(30px, 4.6vw, 68px)/1.15 var(--serif); color: #f3ead9; opacity: 0; text-shadow: 0 0 40px rgba(170,190,255,.18), 0 2px 24px rgba(5,8,16,.7); will-change: transform, filter, opacity; }
 .scroll-cue { position: absolute; bottom: 3vh; left: 50%; transform: translateX(-50%); z-index: 3; text-align: center; color: #cbbfae; font: 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 .scroll-cue i { display: block; width: 1px; height: 46px; margin: 10px auto 0; background: linear-gradient(#cbbfae, transparent); animation: cue 2s infinite; }
 @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
@@ -125,8 +146,14 @@ canvas.gl:active { cursor: grabbing; }
 .stratum::after { content: ''; position: absolute; inset: 0; background-image: var(--tex); opacity: .55; mix-blend-mode: multiply; }
 .stratum-edge { position: absolute; left: 0; right: 0; top: -1px; height: 14px; }
 .depth-gauge { position: absolute; left: 6vw; top: 50%; transform: translateY(-50%); z-index: 3; color: #fff4e4; text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+.depth-row { display: flex; align-items: baseline; gap: .18em; }
 .depth-num { display: block; font: 400 clamp(64px, 10vw, 140px)/1 var(--serif); font-variant-numeric: tabular-nums; }
-.strata-notes { position: absolute; right: 8vw; top: 50%; transform: translateY(-50%); width: min(420px, 40vw); z-index: 3; }
+.depth-m { font: 300 italic clamp(28px, 4vw, 56px)/1 var(--serif); color: #e9dcc8; }
+.depth-gauge .depth-unit { display: block; margin-top: 10px; }
+.strata-notes { position: absolute; right: 7vw; top: 50%; transform: translateY(-50%); width: min(480px, 42vw); z-index: 3; }
+.strata-note .sf-k { margin: 14px 0 6px; font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c, var(--ochre)); }
+.strata-note .strata-finds { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.strata-note .strata-finds li { font-size: 12.5px; padding: 3px 9px; border: 1px solid rgba(255,240,220,.18); border-radius: 99px; color: #e6d9c6; background: rgba(255,240,220,.05); }
 .strata-note { position: absolute; top: 0; left: 0; right: 0; transform: translateY(-50%); background: rgba(20,15,11,.78); backdrop-filter: blur(6px); color: #f3eadb; padding: 22px 24px; border-left: 3px solid var(--c, var(--ochre)); opacity: 0; transition: opacity .4s, transform .4s; }
 .strata-note.on { opacity: 1; }
 .strata-note h4 { font: 400 26px/1.15 var(--serif); margin: 4px 0 8px; }
@@ -137,8 +164,10 @@ canvas.gl:active { cursor: grabbing; }
 /* ---------- CHAPTER HEADS ---------- */
 .chapter-head { position: relative; min-height: 105vh; display: flex; align-items: center; padding: 0 8vw; overflow: hidden; }
 .ch-num { position: absolute; right: 4vw; top: 50%; transform: translateY(-50%); font: 300 clamp(180px, 34vw, 520px)/.8 var(--serif); color: var(--fg); opacity: .07; pointer-events: none; white-space: nowrap; }
+.chapter-head[data-theme='parch'] .ch-num, .chapter-head[data-theme='stone'] .ch-num { color: #111; opacity: 1; }
 .ch-body { position: relative; max-width: 760px; }
-.ch-meta { color: var(--terra-2); margin-bottom: 18px; }
+.ch-meta { color: var(--terra-2); margin-bottom: 18px; font-size: 15px; font-weight: 600; letter-spacing: .2em; display: flex; align-items: center; gap: 14px; }
+.ch-meta::before { content: ''; width: 40px; height: 2px; background: currentColor; }
 body[data-theme='parch'] .ch-meta, body[data-theme='stone'] .ch-meta { color: var(--terra); }
 .chapter-head h2 { font-size: clamp(44px, 7vw, 96px); line-height: .98; }
 .ch-lede { font: 300 clamp(19px, 2.2vw, 26px)/1.4 var(--serif); color: var(--fg-2); margin-top: 24px; max-width: 620px; }
@@ -170,7 +199,47 @@ body[data-theme='parch'] .ch-meta, body[data-theme='stone'] .ch-meta { color: va
 .geo-map .town.main circle { fill: var(--terra); }
 .geo-map .town text, .map-label { font: 12px var(--mono); fill: var(--ink-2); letter-spacing: .04em; }
 .geo-map .town.main text { fill: var(--terra); font-weight: 500; }
+.step sup { font: 600 10px/0 var(--mono); color: var(--terra); margin-left: 2px; vertical-align: super; }
+.card-notes { display: none; }
+.step sup.fn { cursor: help; padding: 0 2px; border-radius: 3px; transition: background-color .2s, color .2s; }
+.step sup.fn:hover, .step sup.fn:focus-visible { background: var(--terra); color: #fff; outline: none; }
+.note-tip { position: fixed; z-index: 80; padding: 12px 14px; background: #1c1814; color: #efe7d8; font-size: 13px; line-height: 1.5; border-left: 3px solid var(--terra-2); box-shadow: 0 10px 30px rgba(0,0,0,.3); opacity: 0; pointer-events: none; transform: translateY(4px); transition: opacity .18s, transform .18s; }
+.note-tip.on { opacity: 1; transform: none; }
+.note-tip b { font: 600 11px var(--mono); color: var(--terra-2); margin-right: 8px; }
+.note-tip i { color: #fff; }
+.card-notes-old { margin: 16px 0 0; padding: 12px 0 0 18px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.5; color: var(--fg-2); }
+.card-notes li { margin: 0 0 5px; padding-left: 2px; }
+.card-notes li::marker { color: var(--terra); font: 600 11px var(--mono); }
+.ch-claudius { position: absolute; right: -8vw; bottom: -4vh; width: min(88vw, 1400px); z-index: 0; pointer-events: none; will-change: transform; }
+.ch-claudius img { width: 100%; display: block; opacity: .42; filter: sepia(.3) saturate(.8);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 98%); mask-image: linear-gradient(to bottom, #000 55%, transparent 98%); }
+.chapter-head .ch-body, .chapter-head .ch-num { position: relative; z-index: 1; }
+.chapter-head .ch-num { position: absolute; }
+.step-victory .obj-coins { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0 6px; }
+.step-victory figure { margin: 0; text-align: center; }
+.step-victory .obj-coins img { width: 100%; max-width: 170px; filter: drop-shadow(0 6px 10px rgba(60,40,10,.25)); }
+.step-victory .obj-exvoto { margin: 14px auto 6px; max-width: 250px; }
+.step-victory .obj-exvoto img { width: 100%; filter: drop-shadow(0 8px 14px rgba(40,30,20,.25)); }
+.step-victory figcaption { margin-top: 6px; font: 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); }
+@media (max-width: 900px) { .ch-claudius { right: -30vw; width: 150vw; } }
+.legions-k { margin: 20px 0 8px; font: 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--terra); }
+.legions { list-style: none; margin: 0 0 10px; padding: 0; }
+.legions li { display: flex; align-items: baseline; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.legions b { font: 500 18px var(--serif); white-space: nowrap; min-width: 92px; }
+.legions span { font-size: 13px; color: var(--fg-2); }
+.geo-map .empire { fill: rgba(180,83,42,.16); stroke: #b4532a; stroke-width: 2; }
+.geo-map .emp-label { font: 10px var(--mono); letter-spacing: .14em; fill: #8a3f20; }
+.geo-map .emp-label.big { font-size: 12px; font-weight: 600; letter-spacing: .2em; }
+.geo-map .emp-label.river { font-style: italic; font-family: var(--serif); font-size: 13px; letter-spacing: .04em; fill: #2a5668; }
+.geo-map .emp-label.out { fill: #6d6458; }
+.geo-map .town text.up { }
+.geo-map .tribe { font: italic 12px var(--serif); letter-spacing: .06em; fill: #7a5a3a; }
+.geo-map .big-river { fill: none; stroke: #2a5668; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .geo-map .rome-arrow { fill: none; stroke: var(--terra); stroke-width: 1.6; stroke-dasharray: 5 5; }
+.geo-map .caesar-route, .geo-map .inv-route { fill: none; stroke: var(--terra); stroke-width: 2.2; stroke-dasharray: 7 5; stroke-linecap: round; stroke-linejoin: round; }
+.geo-map .route-label { font: 600 12px var(--mono); letter-spacing: .06em; fill: var(--terra); }
+.geo-map .battle { font: 16px var(--serif); fill: var(--terra); }
+.geo-map .crossing { fill: rgba(42,86,104,.08); stroke: #2a5668; stroke-width: 1.4; stroke-dasharray: 3 4; }
 .geo-scale { position: absolute; left: 24px; top: 24px; font: 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
 .geo-scale i { display: block; height: 2px; width: 60px; background: var(--ink); transition: width .4s; }
 
@@ -425,7 +494,8 @@ blockquote cite { display: block; font: 12px var(--mono); font-style: normal; ma
 }
 
 /* ---------- LANG SWITCH ---------- */
-.lang-switch { position: fixed; top: 16px; right: 16px; z-index: 60; display: flex; border: 1px solid var(--line); background: var(--card); backdrop-filter: blur(8px); transition: background-color .9s; }
+.top-controls { position: fixed; top: 16px; right: 16px; z-index: 60; display: flex; gap: 8px; align-items: stretch; }
+.lang-switch { display: flex; border: 1px solid var(--line); background: var(--card); backdrop-filter: blur(8px); transition: background-color .9s; }
 .lang-switch button { background: none; border: 0; color: var(--fg-2); padding: 7px 11px; font: 500 11px var(--mono); letter-spacing: .1em; cursor: pointer; }
 .lang-switch button[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
 .lang-switch button:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
@@ -516,3 +586,98 @@ html[lang='en'] .myth-f q { quotes: '“' '”'; }
   .poultry-panels { grid-template-columns: 1fr; }
 }
 
+.step .stat-row + p { margin-top: 16px; }
+.geo-map .caesar-route.c54 { stroke-dasharray: 2 5; stroke-width: 2.6; }
+.step-figure { width: 66%; margin: 18px auto 8px; }
+.step-figure img { display: block; width: 100%; height: auto; }
+.step-figure figcaption { margin: 4px -26% 0; text-align: center; font: 9px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--fg-2); }
+/* tarjetas junto a un mapa: crecen hacia la derecha y flotan sobre el borde del mapa */
+@media (min-width: 901px) { .scrolly .step { width: calc(100% + 150px); max-width: 540px; } }
+@media (min-width: 901px) { .geo-scale { left: 130px; } }
+/* ilustración sobre el mapa (abajo a la izquierda, junto a la tarjeta) */
+.map-figure { position: absolute; left: -5px; bottom: 0; width: 460px; margin: 0; z-index: 1; pointer-events: none; }
+.step .fig-ref { margin: -4px 0 14px; font: 11px/1.5 var(--mono); letter-spacing: .02em; color: var(--fg-2); }
+.map-figure img { display: block; width: 100%; height: auto; }
+.map-figure figcaption { margin: 4px -40px 0; text-align: center; font: 9px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.map-figure sup { font: 600 10px/0 var(--mono); color: var(--terra); margin-left: 2px; vertical-align: super; }
+.map-figure sup.fn { cursor: help; padding: 0 2px; border-radius: 3px; }
+.map-figure sup.fn:hover, .map-figure sup.fn:focus-visible { background: var(--terra); color: #fff; outline: none; }
+.step-figure.only-mobile { display: none; }
+@media (max-width: 900px) { .map-figure, .step .fig-ref { display: none; } .step-figure.only-mobile { display: block; } }
+/* portadillas: número y retrato más a la izquierda, para que no choquen con las etiquetas del índice lateral */
+@media (min-width: 901px) {
+  .chapter-head .ch-num { right: calc(4vw + 30px); }
+  .ch-claudius { right: -6vw; }
+}
+/* moneda del 54 a.C.: en escritorio cuelga bajo la tarjeta; en móvil va dentro */
+.step-figure.coin { width: 45%; }
+.step-figure.coin img { filter: drop-shadow(0 8px 14px rgba(40,30,20,.3)); }
+@media (min-width: 901px) {
+  .scrolly .step { position: relative; }
+  .step-figure.coin { position: absolute; top: calc(100% + 28px); left: 50%; transform: translateX(-50%); width: 300px; margin: 0; }
+}
+
+/* ---------- Móvil y tablet en vertical (≤ 900 px) ---------- */
+/* Contador del año: franja fina arriba, con el selector de idioma a la derecha */
+@media (max-width: 900px) {
+  :root { --hud-h: 40px; }
+  .hud { left: 0; right: 0; top: 0; bottom: auto; height: var(--hud-h); flex-direction: row; align-items: center; gap: 14px;
+    padding: 0 116px 0 14px; border-left: 0; border-bottom: 2px solid var(--terra-2); box-shadow: none; }
+  .hud-year { gap: 6px; }
+  .hud-num { font-size: 20px; }
+  .hud-rail { flex: 1; max-width: 180px; margin-top: 0; }
+  .hud-rail span { display: none; }
+  .top-controls { top: 6px; right: 10px; }
+  .lang-switch button { padding: 5px 9px; }
+
+  /* Capítulos con mapa: el mapa fijo arriba y el texto pasando por debajo */
+  .scrolly-sticky { top: var(--hud-h); height: 48svh; z-index: 3; background: var(--bg); box-shadow: 0 6px 14px rgba(40,30,20,.12); }
+  .scrolly-steps { margin-top: 0; padding: 4vh 12px 34vh; z-index: 1; }
+  .step { margin: 0 auto 30vh; max-width: 600px; padding: 20px 20px; }
+  .geo-scale { top: 10px; left: 12px; font-size: 10px; }
+}
+
+/* ---------- Pantallas medianas (tablet en horizontal, portátil pequeño) ---------- */
+@media (min-width: 901px) {
+  .map-figure:not(.map-coin) { width: clamp(260px, 32vw, 460px); }
+}
+@media (min-width: 901px) and (max-width: 1280px) {
+  .hud { padding: 8px 14px 14px; }
+  .hud-num { font-size: 28px; }
+  .hud-rail { width: 130px; }
+}
+/* en pantallas medianas el contador va a la derecha, sobre el mapa, para no tapar las tarjetas */
+@media (min-width: 901px) and (max-width: 1280px) {
+  .hud { left: auto; right: 18px; }
+}
+
+/* Preámbulo (César): rótulo rojo fuera de las tarjetas */
+.group-label { margin: 0 0 16px; font: 600 12px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--terra); }
+.group-label::before { content: ''; display: inline-block; width: 28px; height: 1px; background: currentColor; vertical-align: middle; margin-right: 10px; }
+/* Contador: punto al final de la barra que late al empezar a contar */
+.hud-rail-fill::after { content: ''; position: absolute; right: -4px; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--terra-2); }
+.hud.counting .hud-rail-fill::after { animation: hudPulse 1.1s ease-out 3; }
+@keyframes hudPulse { 0% { box-shadow: 0 0 0 0 rgba(214,110,60,.7); transform: scale(1); } 50% { transform: scale(1.5); } 100% { box-shadow: 0 0 0 10px rgba(214,110,60,0); transform: scale(1); } }
+.hud-rail-fill { transition: width 1.4s cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { .hud.counting .hud-rail-fill::after { animation: none; } }
+@media (max-width: 900px) {
+  /* la franja del contador queda tapada aunque el contador esté oculto (preámbulo) */
+  .scrolly-sticky::before { content: ''; position: absolute; left: 0; right: 0; top: calc(-1 * var(--hud-h)); height: var(--hud-h); background: var(--bg); }
+}
+/* rótulos de los extremos de la barra del contador, alineados con sus bordes */
+.hud-rail span:first-of-type { transform: none; }
+.hud-rail span:last-of-type { transform: translateX(-100%); }
+
+@media (min-width: 901px) { .map-figure.fig-britons { width: clamp(220px, 25vw, 360px); } }
+
+/* britanos (cap. I): en escritorio cuelgan bajo la tarjeta, como las monedas; en móvil van dentro */
+@media (min-width: 901px) {
+  .step-figure.britons { position: absolute; top: calc(100% + 20px); left: 50%; transform: translateX(-50%); width: min(380px, 90%); margin: 0; }
+}
+
+/* marcador de batalla y halo para que las etiquetas se lean sobre rutas y costas */
+.geo-map .battle-mk circle { fill: #f6efe2; stroke: var(--terra); stroke-width: 1.6; }
+.geo-map .battle-mk text { font: 15px var(--serif); fill: var(--terra); }
+.geo-map .battle-l { font-weight: 600; fill: var(--terra); }
+.geo-map .town text, .geo-map .map-label, .geo-map .tribe { paint-order: stroke; stroke: #ece3d1; stroke-width: 3px; stroke-linejoin: round; }
+.geo-map .battle-mk .swords { fill: none; stroke: var(--terra); stroke-width: 2.2; stroke-linecap: round; }
